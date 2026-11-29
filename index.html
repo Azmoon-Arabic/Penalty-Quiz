@@ -1,271 +1,301 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
+<html lang="fa" dir="rtl"><head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>آزمون پنالتی</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>آزمون قرآن — درس ۴ - جلسه ۱</title>
 <style>
 :root{--gold:#ffd54a;--green:#1fae5b;--red:#e5484d;--ink:#0b1424}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;background:#040812;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+html,body{height:100dvh;overflow:hidden;background:#040812;color:#fff;font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif}
+body{display:flex;flex-direction:column;align-items:center}
 body.locked #appShell{filter:blur(10px) brightness(.62);pointer-events:none;user-select:none;transition:filter .35s ease}
-#appShell{width:100%;display:flex;flex-direction:column;align-items:center;transition:filter .35s ease}
+
+#appShell{
+  width:100%;max-width:1280px;height:100dvh;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;padding:6px 10px;gap:6px;
+  overflow:hidden;transition:filter .35s ease;
+}
+#mainGrid{
+  width:100%;flex:1;min-height:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:space-between;gap:8px;overflow:hidden;
+}
 
 /* صفحه لاگین و اتاق انتظار */
 #loginOverlay{
   position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;
-  padding:20px;background:#02061199;backdrop-filter:blur(7px);overflow:auto;
+  padding:12px;background:#020611b3;backdrop-filter:blur(7px);overflow:auto;
 }
 .login-card{
-  width:100%;max-width:460px;background:linear-gradient(160deg,#111f38f5,#091224fa);
-  border:1px solid #ffffff2b;border-radius:22px;padding:22px 20px;
-  box-shadow:0 28px 80px #000000cc,inset 0 1px 0 #ffffff22;display:flex;flex-direction:column;gap:12px;
+  width:100%;max-width:460px;max-height:95dvh;overflow-y:auto;
+  background:linear-gradient(160deg,#111f38f5,#091224fa);
+  border:1px solid #ffffff2b;border-radius:20px;padding:16px;
+  box-shadow:0 28px 80px #000000cc,inset 0 1px 0 #ffffff22;display:flex;flex-direction:column;gap:9px;
 }
-.login-card h2{font-size:1.32rem;font-weight:900;color:var(--gold);text-align:center}
-.login-card p{font-size:.84rem;color:#cbd5e1;text-align:center;line-height:1.6}
-.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.login-card h2{font-size:1.18rem;font-weight:900;color:var(--gold);text-align:center}
+.login-card p{font-size:.8rem;color:#cbd5e1;text-align:center;line-height:1.5}
+.mode-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .mode-tab{
-  background:#091326;border:1.5px solid #2c3f61;color:#cbd5e1;border-radius:11px;
-  padding:8px 5px;font-size:.77rem;font-weight:800;transition:.18s;text-align:center;line-height:1.4;
+  background:#091326;border:1.5px solid #2c3f61;color:#cbd5e1;border-radius:10px;
+  padding:7px 4px;font-size:.74rem;font-weight:800;transition:.18s;text-align:center;line-height:1.35;
 }
 .mode-tab.active{background:var(--gold);color:var(--ink);border-color:var(--gold)}
-.field{display:flex;flex-direction:column;gap:4px}
-.field label{font-size:.85rem;font-weight:700;color:#e2e8f0}
+.field{display:flex;flex-direction:column;gap:3px}
+.field label{font-size:.8rem;font-weight:700;color:#e2e8f0}
 .field input,.field select{
-  width:100%;background:#070e1c;border:1.8px solid #2c3f61;color:#fff;
-  border-radius:12px;padding:9px 12px;font-family:inherit;font-size:.94rem;outline:none;
+  width:100%;background:#070e1c;border:1.6px solid #2c3f61;color:#fff;
+  border-radius:10px;padding:7px 10px;font-family:inherit;font-size:.88rem;outline:none;
 }
 .field input:focus,.field select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd54a22}
 
-#matchTypeBox{display:none;background:#071022;border:1px solid #2c3f61;border-radius:12px;padding:10px 12px;gap:8px;flex-direction:column}
-.match-choice{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#matchTypeBox{display:none;background:#071022;border:1px solid #2c3f61;border-radius:12px;padding:8px 10px;gap:6px;flex-direction:column}
+.match-choice{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .choice-btn{
-  background:#0c182e;border:1.5px solid #2c3f61;color:#e2e8f0;border-radius:10px;
-  padding:8px 6px;font-size:.79rem;font-weight:800;transition:.15s;
+  background:#0c182e;border:1.5px solid #2c3f61;color:#e2e8f0;border-radius:9px;
+  padding:7px 5px;font-size:.75rem;font-weight:800;transition:.15s;
 }
 .choice-btn.active{border-color:var(--gold);background:#ffd54a22;color:var(--gold)}
-#customRoomWrap{display:none;flex-direction:column;gap:5px;margin-top:4px}
-.room-row{display:flex;gap:8px;align-items:center}
+#customRoomWrap{display:none;flex-direction:column;gap:4px;margin-top:2px}
+.room-row{display:flex;gap:6px;align-items:center}
 .room-row input{direction:ltr;text-align:center;font-weight:900;letter-spacing:3px}
 
 /* اتاق انتظار زنده */
 #lobbyBox{
-  display:flex;flex-direction:column;gap:8px;background:#081429;
-  border:1px solid #ffd54a55;border-radius:14px;padding:11px 12px;margin-top:4px;
+  display:flex;flex-direction:column;gap:6px;background:#081429;
+  border:1px solid #ffd54a55;border-radius:12px;padding:8px 10px;margin-top:2px;
 }
-.lobby-head{display:flex;justify-content:space-between;align-items:center;font-size:.82rem;font-weight:900;color:var(--gold)}
-.lobby-list{display:flex;flex-direction:column;gap:6px;max-height:150px;overflow-y:auto}
+.lobby-head{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;font-weight:900;color:var(--gold)}
+.lobby-list{display:flex;flex-direction:column;gap:5px;max-height:110px;overflow-y:auto}
 .lobby-item{
-  display:flex;justify-content:space-between;align-items:center;gap:8px;
-  background:#0e1e3a;border:1px solid #2c3f61;border-radius:10px;padding:8px 10px;
-  font-size:.82rem;font-weight:700;color:#f1f5f9;transition:.15s;text-align:right;width:100%;
+  display:flex;justify-content:space-between;align-items:center;gap:6px;
+  background:#0e1e3a;border:1px solid #2c3f61;border-radius:9px;padding:6px 8px;
+  font-size:.78rem;font-weight:700;color:#f1f5f9;transition:.15s;text-align:right;width:100%;
 }
-.lobby-item:hover{border-color:var(--gold);background:#162b52;transform:translateY(-1px)}
+.lobby-item:hover{border-color:var(--gold);background:#162b52}
 .lobby-item.selected{border-color:var(--gold);background:#ffd54a1f}
 .lobby-code{
   background:#ffd54a22;border:1px solid #ffd54a88;color:var(--gold);
-  border-radius:8px;padding:2px 8px;font-size:.76rem;font-weight:900;white-space:nowrap;
+  border-radius:7px;padding:2px 7px;font-size:.72rem;font-weight:900;white-space:nowrap;
 }
-.lobby-empty{font-size:.8rem;color:#94a3b8;text-align:center;padding:8px}
+.lobby-empty{font-size:.76rem;color:#94a3b8;text-align:center;padding:6px}
 
-#waitBox{display:none;text-align:center;background:#0a1830;border:1px dashed #ffd54a77;border-radius:14px;padding:11px;color:#e2e8f0;font-size:.86rem;line-height:1.7}
-#waitBox b{color:var(--gold);font-size:1.02rem;letter-spacing:2px}
+#waitBox{display:none;text-align:center;background:#0a1830;border:1px dashed #ffd54a77;border-radius:12px;padding:9px;color:#e2e8f0;font-size:.82rem;line-height:1.55}
+#waitBox b{color:var(--gold);font-size:.96rem;letter-spacing:2px}
 #waitMsg.err{color:#fca5a5}
 #startGameBtn{
   margin-top:2px;width:100%;background:var(--gold);color:var(--ink);border:0;
-  border-radius:13px;padding:11px 18px;font-size:1.02rem;font-weight:900;transition:.15s;
+  border-radius:12px;padding:10px 14px;font-size:.96rem;font-weight:900;transition:.15s;
 }
 #startGameBtn:disabled{background:#334155;color:#94a3b8;cursor:not-allowed;opacity:.75}
 
-header{width:100%;max-width:1160px;display:flex;justify-content:space-between;align-items:center;padding:12px 18px;gap:10px;flex-wrap:wrap}
-h1{font-size:1.25rem;font-weight:900;background:linear-gradient(90deg,var(--gold),#fff);-webkit-background-clip:text;color:transparent}
-.score{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.pill{background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:6px 13px;font-weight:700;font-size:.88rem}
+/* هدر فشرده بدون اشغال فضای اضافی */
+header{
+  width:100%;flex-shrink:0;display:flex;justify-content:space-between;align-items:center;
+  padding:2px 4px;gap:6px;flex-wrap:wrap;
+}
+h1{font-size:clamp(.95rem,2vw,1.2rem);font-weight:900;background:linear-gradient(90deg,var(--gold),#fff);-webkit-background-clip:text;color:transparent;white-space:nowrap}
+.score{display:flex;gap:5px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{background:#ffffff14;border:1px solid #ffffff22;border-radius:999px;padding:4px 9px;font-weight:700;font-size:.76rem;white-space:nowrap}
 .pill b{color:var(--gold)}
 .pill.timer b{color:#7dd3fc}
 .pill.timer.danger{border-color:#fca5a5;background:#e5484d33}
 .pill.timer.danger b{color:#fca5a5}
 button,select{font-family:inherit;cursor:pointer}
-.btn{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;transition:.15s;font-size:.86rem}
+.btn{background:#ffffff14;border:1px solid #ffffff33;color:#fff;border-radius:9px;padding:5px 9px;font-weight:700;transition:.15s;font-size:.76rem;white-space:nowrap}
 .btn:hover{background:#ffffff26}
 
-#stage{position:relative;width:100%;max-width:1160px;aspect-ratio:16/9;border-radius:18px;overflow:hidden;box-shadow:0 30px 90px #000c;border:1px solid #ffffff22;background:#060d1c}
+/* استادیوم واکنش‌گرا */
+#stage{
+  position:relative;width:100%;flex:1 1 auto;min-height:0;
+  border-radius:16px;overflow:hidden;box-shadow:0 16px 45px #000c;
+  border:1px solid #ffffff22;background:#060d1c;
+}
 #stage svg{width:100%;height:100%;display:block}
 
 #turnBar{
-  position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;
+  position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:6;
   background:linear-gradient(135deg,#091428eb,#0f2342f0);border:1px solid #ffd54a77;
-  border-radius:999px;padding:6px 18px;font-size:.92rem;font-weight:900;color:var(--gold);
-  box-shadow:0 10px 26px #00000099;white-space:nowrap;pointer-events:none;
+  border-radius:999px;padding:4px 14px;font-size:.8rem;font-weight:900;color:var(--gold);
+  box-shadow:0 8px 20px #00000099;white-space:nowrap;pointer-events:none;
 }
 
 .player-tag{
-  position:absolute;top:14px;z-index:6;background:#071124e0;border:1px solid #ffffff2b;
-  border-radius:14px;padding:8px 13px;backdrop-filter:blur(7px);display:none;
-  flex-direction:column;gap:2px;max-width:260px;pointer-events:none;
+  position:absolute;top:10px;z-index:6;background:#071124e0;border:1px solid #ffffff2b;
+  border-radius:12px;padding:5px 10px;backdrop-filter:blur(7px);display:none;
+  flex-direction:column;gap:1px;max-width:210px;pointer-events:none;
 }
-.player-tag.right{right:16px;text-align:right;border-color:#ffd54a66}
-.player-tag.left{left:16px;text-align:left}
-.player-tag.active-turn{border-color:var(--gold);box-shadow:0 0 18px #ffd54a55}
-.player-tag .pt-name{font-size:.9rem;font-weight:900;color:#fff}
-.player-tag .pt-sub{font-size:.75rem;color:#cbd5e1}
+.player-tag.right{right:10px;text-align:right;border-color:#ffd54a66}
+.player-tag.left{left:10px;text-align:left}
+.player-tag.active-turn{border-color:var(--gold);box-shadow:0 0 14px #ffd54a55}
+.player-tag .pt-name{font-size:.8rem;font-weight:900;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.player-tag .pt-sub{font-size:.68rem;color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
-/* ستون دایره‌ها: خود بازیکن همیشه سمت راست، رقیب سمت چپ */
 .shot-col{
-  position:absolute;bottom:16px;z-index:5;
+  position:absolute;bottom:10px;z-index:5;
   background:linear-gradient(160deg,#091326e0,#060d1be8);border:1px solid #ffffff2b;
-  border-radius:16px;padding:8px 10px;box-shadow:0 12px 32px #00000099,inset 0 1px 0 #ffffff24;
-  backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;gap:6px;pointer-events:none;
+  border-radius:14px;padding:6px 8px;box-shadow:0 10px 26px #00000099,inset 0 1px 0 #ffffff24;
+  backdrop-filter:blur(8px);display:none;flex-direction:column;align-items:center;gap:4px;pointer-events:none;
 }
-.shot-col.me-col{right:16px;border-color:#ffd54a66;box-shadow:0 12px 32px #00000099,0 0 16px #ffd54a24}
-.shot-col.opp-col{left:16px}
-.sc-head{font-size:.72rem;font-weight:900;color:#e2e8f0;text-align:center;line-height:1.3;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.shot-col.me-col{right:10px;border-color:#ffd54a66;box-shadow:0 10px 26px #00000099,0 0 14px #ffd54a24}
+.shot-col.opp-col{left:10px}
+.sc-head{font-size:.68rem;font-weight:900;color:#e2e8f0;text-align:center;line-height:1.2;max-width:66px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .me-col .sc-head{color:var(--gold)}
-.sc-score{font-size:.76rem;font-weight:900;color:#fff;background:#ffffff14;border-radius:999px;padding:1px 8px}
-.sc-dots{display:flex;flex-direction:column;gap:5px;align-items:center}
-.shot-dot{width:21px;height:21px;border-radius:50%;border:2px dashed #94a3b899;background:#ffffff08;transition:transform .28s cubic-bezier(.2,1.6,.4,1),background .25s,border-color .25s,box-shadow .25s}
-.me-col .shot-dot{width:23px;height:23px;border-style:solid;border-color:#ffd54a88}
-.shot-dot.current{border:2px solid var(--gold);box-shadow:0 0 12px #ffd54a77;transform:scale(1.1)}
-.shot-dot.goal{border:2px solid #86efac;background:radial-gradient(circle at 32% 28%,#4ade80,#15803d);box-shadow:0 0 12px #22c55e99;transform:scale(1.08)}
-.shot-dot.miss{border:2px solid #fca5a5;background:radial-gradient(circle at 32% 28%,#f87171,#b91c1c);box-shadow:0 0 12px #ef444499;transform:scale(1.08)}
+.sc-score{font-size:.72rem;font-weight:900;color:#fff;background:#ffffff14;border-radius:999px;padding:1px 7px}
+.sc-dots{display:flex;flex-direction:column;gap:4px;align-items:center}
+.shot-dot{width:17px;height:17px;border-radius:50%;border:2px dashed #94a3b899;background:#ffffff08;transition:transform .28s cubic-bezier(.2,1.6,.4,1),background .25s,border-color .25s}
+.me-col .shot-dot{width:19px;height:19px;border-style:solid;border-color:#ffd54a88}
+.shot-dot.current{border:2px solid var(--gold);box-shadow:0 0 10px #ffd54a77;transform:scale(1.1)}
+.shot-dot.goal{border:2px solid #86efac;background:radial-gradient(circle at 32% 28%,#4ade80,#15803d);box-shadow:0 0 10px #22c55e99;transform:scale(1.08)}
+.shot-dot.miss{border:2px solid #fca5a5;background:radial-gradient(circle at 32% 28%,#f87171,#b91c1c);box-shadow:0 0 10px #ef444499;transform:scale(1.08)}
 
 #banner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;z-index:7}
-#banner span{font-size:clamp(3rem,9.5vw,7.5rem);font-weight:900;opacity:0;transform:scale(.3);text-shadow:0 10px 45px #000d}
+#banner span{font-size:clamp(2.4rem,8vw,6.2rem);font-weight:900;opacity:0;transform:scale(.3);text-shadow:0 10px 45px #000d}
 #banner.show span{animation:pop 1.6s cubic-bezier(.2,1.6,.4,1) forwards}
 @keyframes pop{0%{opacity:0;transform:scale(.3) rotate(-8deg)}25%{opacity:1;transform:scale(1.1) rotate(2deg)}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.2)}}
 #flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
 
-#envPanel{position:fixed;top:62px;right:18px;background:#0f1a2df2;border:1px solid #2c3f61;border-radius:14px;padding:14px;display:none;z-index:8;width:270px;backdrop-filter:blur(8px)}
-#envPanel h3{font-size:1rem;color:var(--gold);margin-bottom:8px}
-#envPanel label{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:.9rem;color:#e2e8f0}
-#envPanel select{background:#091222;border:1px solid #2c3f61;color:#fff;border-radius:8px;padding:7px 10px;font-size:.9rem}
+#envPanel{position:fixed;top:48px;right:12px;background:#0f1a2df5;border:1px solid #2c3f61;border-radius:14px;padding:12px;display:none;z-index:12;width:250px;backdrop-filter:blur(8px)}
+#envPanel h3{font-size:.92rem;color:var(--gold);margin-bottom:6px}
+#envPanel label{display:flex;flex-direction:column;gap:4px;margin:6px 0;font-size:.82rem;color:#e2e8f0}
+#envPanel select{background:#091222;border:1px solid #2c3f61;color:#fff;border-radius:8px;padding:6px 8px;font-size:.82rem}
 
-#quiz{width:100%;max-width:1160px;padding:16px 18px}
-#qtext{font-size:1.28rem;font-weight:700;text-align:center;margin-bottom:14px;min-height:2em}
-#opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.opt{background:linear-gradient(180deg,#1b2a44,#121d31);border:2px solid #2c3f61;color:#fff;border-radius:14px;padding:14px;font-size:1.06rem;font-weight:700;transition:.2s}
-.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+/* بخش سؤال و گزینه‌ها بدون نیاز به اسکرول */
+#quiz{
+  width:100%;flex-shrink:0;padding:4px 2px 2px;
+  display:flex;flex-direction:column;justify-content:center;
+}
+#qtext{
+  font-size:clamp(.96rem,2.1vw,1.22rem);font-weight:800;text-align:center;
+  margin-bottom:8px;line-height:1.45;
+}
+#qtext img{max-height:76px;margin-top:4px;border-radius:8px;vertical-align:middle}
+#opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{
+  background:linear-gradient(180deg,#1b2a44,#121d31);border:2px solid #2c3f61;color:#fff;
+  border-radius:12px;padding:10px 12px;font-size:clamp(.86rem,1.8vw,1.02rem);font-weight:700;
+  transition:.18s;line-height:1.35;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;
+}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-1px)}
 .opt.ok{background:var(--green);border-color:#7ff0a8}
 .opt.bad{background:var(--red);border-color:#ffb1b3}
 .opt:disabled{cursor:default}
-#explain{display:none;margin-top:12px;background:#101c33;border:1px solid #2d436b;border-radius:12px;padding:12px 16px;font-size:.98rem;line-height:1.7;color:#e2e8f0;text-align:right}
+#explain{
+  display:none;margin-top:6px;background:#101c33;border:1px solid #2d436b;border-radius:10px;
+  padding:7px 11px;font-size:.82rem;line-height:1.45;color:#e2e8f0;text-align:right;
+  max-height:66px;overflow-y:auto;
+}
 #explain b{color:var(--gold)}
-#next{display:none;margin:16px auto 0;background:var(--gold);color:var(--ink);border:0;border-radius:12px;padding:12px 30px;font-size:1.1rem;font-weight:900}
-/* استایل زیباسازی صفحه پایان و نتایج */
+#next{display:none;margin:8px auto 0;background:var(--gold);color:var(--ink);border:0;border-radius:11px;padding:9px 22px;font-size:.95rem;font-weight:900}
+
+/* صفحه پایان فشرده و شکیل */
 #end{
   text-align:center;
   background:radial-gradient(circle at top,#ffd54a1c,#0c172ce6 68%);
-  border:1px solid #ffffff26;
-  border-radius:22px;
-  padding:26px 20px;
-  box-shadow:0 24px 60px #00000099,inset 0 1px 0 #ffffff22;
+  border:1px solid #ffffff26;border-radius:18px;padding:14px 12px;
+  box-shadow:0 18px 45px #00000099,inset 0 1px 0 #ffffff22;
 }
-.end-trophy{
-  font-size:2.6rem;
-  line-height:1.2;
-  margin-bottom:6px;
-  filter:drop-shadow(0 6px 18px #ffd54a55);
-}
-#end h2{
-  font-size:clamp(1.45rem,3vw,2.05rem);
-  font-weight:900;
-  color:var(--gold);
-  margin-bottom:8px;
-}
-.end-sub{
-  font-size:.98rem;
-  color:#cbd5e1;
-  margin-bottom:14px;
-}
-.duel-compare{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:16px;
-  max-width:680px;
-  margin:16px auto 20px;
-}
+.end-trophy{font-size:1.9rem;line-height:1.1;margin-bottom:4px;filter:drop-shadow(0 6px 18px #ffd54a55)}
+#end h2{font-size:clamp(1.15rem,2.4vw,1.65rem);font-weight:900;color:var(--gold);margin-bottom:4px}
+.end-sub{font-size:.84rem;color:#cbd5e1;margin-bottom:8px}
+.duel-compare{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:8px auto 10px}
 .duel-box{
-  position:relative;
-  background:linear-gradient(160deg,#132340f2,#0a1324fa);
-  border:1.5px solid #2c3f61;
-  border-radius:18px;
-  padding:16px 14px;
-  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+  position:relative;background:linear-gradient(160deg,#132340f2,#0a1324fa);
+  border:1.5px solid #2c3f61;border-radius:14px;padding:10px;
 }
-.duel-box.winner{
-  border-color:var(--gold);
-  box-shadow:0 0 26px #ffd54a36,inset 0 1px 0 #ffd54a44;
-  transform:translateY(-3px);
-}
-.winner-badge{
-  display:inline-block;
-  background:var(--gold);
-  color:var(--ink);
-  font-size:.75rem;
-  font-weight:900;
-  border-radius:999px;
-  padding:2px 10px;
-  margin-bottom:6px;
-}
-.duel-score-num{
-  font-size:1.95rem;
-  font-weight:900;
-  color:#fff;
-  margin-top:8px;
-}
-.end-dots{
-  display:flex;
-  justify-content:center;
-  gap:5px;
-  margin-top:10px;
-  flex-wrap:wrap;
-}
-.end-dot{
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  background:#ffffff18;
-  border:1px solid #ffffff30;
-}
+.duel-box.winner{border-color:var(--gold);box-shadow:0 0 20px #ffd54a36,inset 0 1px 0 #ffd54a44}
+.winner-badge{display:inline-block;background:var(--gold);color:var(--ink);font-size:.7rem;font-weight:900;border-radius:999px;padding:2px 8px;margin-bottom:4px}
+.duel-score-num{font-size:1.45rem;font-weight:900;color:#fff;margin-top:4px}
+.end-dots{display:flex;justify-content:center;gap:4px;margin-top:6px;flex-wrap:wrap}
+.end-dot{width:10px;height:10px;border-radius:50%;background:#ffffff18;border:1px solid #ffffff30}
 .end-dot.g{background:#22c55e;border-color:#86efac}
 .end-dot.m{background:#ef4444;border-color:#fca5a5}
-.end-actions{
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin-top:14px;
-}
-.duel-box{background:#111f38;border:1px solid #2c3f61;border-radius:14px;padding:14px}
-.duel-box.winner{border-color:var(--gold);box-shadow:0 0 22px #ffd54a33}
+.end-actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 
-#ed{position:fixed;inset:0;background:#000c;display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:9;padding:30px 12px}
-#ed .box{background:#0f1a2d;border:1px solid #2c3f61;border-radius:16px;padding:20px;width:100%;max-width:860px}
-.bank-head{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
-.qe{background:#152340;border-radius:12px;padding:12px;margin:10px 0}
-.qe input[type=text],.bank-head input{width:100%;background:#0b1424;border:1px solid #2c3f61;color:#fff;border-radius:8px;padding:8px;font-family:inherit;margin:3px 0}
-.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
-.row{display:flex;gap:8px;align-items:center}
-.row input[type=radio]{accent-color:var(--gold);width:18px;height:18px}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.hint{color:#9fb0cc;font-size:.9rem;margin-top:4px}
-#snd{position:fixed;top:62px;left:18px;background:#0f1a2df2;border:1px solid #2c3f61;border-radius:14px;padding:14px;display:none;z-index:8;width:255px;backdrop-filter:blur(8px)}
-#snd label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0;font-size:.95rem}
-#snd input[type=range]{direction:ltr;accent-color:var(--gold);width:120px}
-@media (max-width:720px){
-  #opts,.duel-compare{grid-template-columns:1fr}
-  .shot-col{bottom:8px;padding:6px 7px;gap:4px}
-  .shot-col.me-col{right:8px}
-  .shot-col.opp-col{left:8px}
-  .shot-dot,.me-col .shot-dot{width:15px;height:15px}
-  #turnBar{font-size:.76rem;padding:4px 10px;top:52px}
+/* پنجره ویرایشگر بانک سوالات */
+#ed{position:fixed;inset:0;background:#000d;display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:25;padding:16px 10px}
+#ed .box{background:#0f1a2d;border:1px solid #2c3f61;border-radius:16px;padding:16px;width:100%;max-width:860px}
+.bank-head{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:8px}
+.qe{background:#152340;border-radius:12px;padding:10px;margin:8px 0}
+.qe input[type=text],.bank-head input{width:100%;background:#0b1424;border:1px solid #2c3f61;color:#fff;border-radius:8px;padding:7px;font-family:inherit;margin:3px 0;font-size:.86rem}
+.meta-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:5px 0}
+.row{display:flex;gap:6px;align-items:center}
+.row input[type=radio]{accent-color:var(--gold);width:17px;height:17px;flex-shrink:0}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.hint{color:#9fb0cc;font-size:.82rem;margin-top:4px;line-height:1.5}
+#snd{position:fixed;top:48px;left:12px;background:#0f1a2df5;border:1px solid #2c3f61;border-radius:14px;padding:12px;display:none;z-index:12;width:240px;backdrop-filter:blur(8px)}
+#snd label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:.85rem}
+#snd input[type=range]{direction:ltr;accent-color:var(--gold);width:110px}
+
+/* بهینه‌سازی اختصاصی گوشی عمودی */
+@media (max-width: 768px) and (orientation: portrait) {
+  #appShell{padding:5px 8px;gap:5px}
+  header{justify-content:center;gap:4px}
+  h1{width:100%;text-align:center;font-size:1rem}
+  .score{justify-content:center;gap:4px}
+  .pill{padding:3px 7px;font-size:.7rem}
+  .btn{padding:4px 7px;font-size:.7rem}
+  #stage{flex:1 1 46%;min-height:190px;border-radius:14px}
+  #quiz{flex:0 1 auto;padding:2px 0}
+  #qtext{font-size:.94rem;margin-bottom:6px}
+  #qtext img{max-height:58px}
+  #opts{grid-template-columns:1fr 1fr;gap:6px}
+  .opt{padding:8px 6px;font-size:.82rem;min-height:42px;border-radius:10px}
+  .shot-col{bottom:6px;padding:4px 5px;gap:3px;border-radius:10px}
+  .shot-col.me-col{right:6px}
+  .shot-col.opp-col{left:6px}
+  .sc-head{font-size:.62rem;max-width:52px}
+  .sc-score{font-size:.65rem;padding:0 5px}
+  .sc-dots{gap:3px}
+  .shot-dot,.me-col .shot-dot{width:12px;height:12px;border-width:1.5px}
+  .player-tag{top:6px;padding:3px 7px;max-width:135px;border-radius:9px}
+  .player-tag.right{right:6px}
+  .player-tag.left{left:6px}
+  .player-tag .pt-name{font-size:.72rem}
+  .player-tag .pt-sub{font-size:.6rem}
+  #turnBar{top:42px;font-size:.7rem;padding:3px 10px}
+  .duel-compare{gap:6px}
+  .duel-box{padding:8px 6px}
+  .duel-score-num{font-size:1.25rem}
+  .meta-grid{grid-template-columns:1fr 1fr}
+  .bank-head{grid-template-columns:1fr}
+}
+
+/* بهینه‌سازی اختصاصی گوشی افقی (بدون اسکرول) */
+@media (max-height: 540px) and (orientation: landscape) {
+  #appShell{padding:4px 8px;gap:4px}
+  header{padding:0 2px;gap:4px}
+  h1{font-size:.9rem}
+  .pill{padding:2px 7px;font-size:.68rem}
+  .btn{padding:3px 7px;font-size:.68rem}
+  #mainGrid{flex-direction:row;align-items:stretch;gap:8px}
+  #stage{flex:1 1 54%;height:100%;border-radius:12px}
+  #quiz{flex:1 1 46%;height:100%;padding:2px 4px;justify-content:center;overflow:hidden}
+  #qtext{font-size:.88rem;margin-bottom:6px;line-height:1.35}
+  #qtext img{max-height:46px}
+  #opts{grid-template-columns:1fr;gap:5px}
+  .opt{padding:6px 10px;font-size:.8rem;min-height:34px;border-radius:9px}
+  #explain{font-size:.74rem;padding:5px 8px;max-height:44px;margin-top:4px}
+  .shot-col{bottom:6px;padding:4px 5px;gap:2px}
+  .sc-dots{gap:2px}
+  .shot-dot,.me-col .shot-dot{width:11px;height:11px;border-width:1.5px}
+  .sc-head{font-size:.6rem}
+  .player-tag{top:6px;padding:3px 7px;max-width:130px}
+  .player-tag .pt-name{font-size:.7rem}
+  .player-tag .pt-sub{display:none}
+  #turnBar{top:6px;font-size:.68rem;padding:2px 9px}
+  #end{padding:8px}
+  .end-trophy{font-size:1.3rem}
+  #end h2{font-size:1rem}
+  .end-sub{font-size:.74rem;margin-bottom:4px}
+  .duel-compare{gap:6px;margin:4px auto}
+  .duel-box{padding:6px}
+  .duel-score-num{font-size:1.1rem}
 }
 </style>
 </head>
 <body class="locked">
 
 <!-- صفحه لاگین و اتاق انتظار -->
-<div id="loginOverlay">
+<div id="loginOverlay" style="display: flex;">
   <form class="login-card" id="loginForm" onsubmit="submitLogin(event)">
     <h2>⚽ ورود به آزمون پنالتی</h2>
     <p id="loginDesc">حالت بازی و مشخصات خود را وارد کنید؛ در حالت دو نفره می‌توانید در اتاق انتظار کد رندوم یا کد فرد دلخواه را انتخاب کنید.</p>
@@ -304,13 +334,13 @@ button,select{font-family:inherit;cursor:pointer}
     </div>
 
     <div id="matchTypeBox">
-      <label style="font-size:.83rem;color:#cbd5e1">نحوه ورود به اتاق انتظار:</label>
+      <label style="font-size:.8rem;color:#cbd5e1">نحوه ورود به اتاق انتظار:</label>
       <div class="match-choice">
         <button type="button" class="choice-btn active" id="btnCodeMatch" onclick="setMatchmakingType('code')">🔑 ورود با کد / کلیک روی منتظر</button>
         <button type="button" class="choice-btn" id="btnAutoMatch" onclick="setMatchmakingType('auto')">⚡ اتصال خودکار به اولین منتظر</button>
       </div>
       <div id="customRoomWrap">
-        <label style="font-size:.8rem;color:#9fb0cc">کد اتاق خود را بسازید یا روی یکی از افراد منتظر زیر کلیک کنید تا کدش پر شود:</label>
+        <label style="font-size:.76rem;color:#9fb0cc">کد اتاق خود را بسازید یا روی یکی از افراد منتظر زیر کلیک کنید تا کدش پر شود:</label>
         <div class="room-row">
           <input type="text" id="inpRoom" maxlength="8" placeholder="مثلاً: 101" oninput="onRoomInputChange()">
           <button type="button" class="btn" onclick="genRoomCode()">🎲 کد رندوم</button>
@@ -330,25 +360,25 @@ button,select{font-family:inherit;cursor:pointer}
 
     <div id="waitBox">
       <div id="waitMsg">در حال انتظار برای اتصال رقیب...</div>
-      <div style="font-size:.8rem;color:#94a3b8;margin-top:4px">به محض اتصال طرف مقابل، بازی با سؤالات یکسان آغاز می‌شود.</div>
+      <div style="font-size:.76rem;color:#94a3b8;margin-top:3px">به محض اتصال طرف مقابل، بازی با سؤالات یکسان آغاز می‌شود.</div>
     </div>
 
-    <button type="submit" id="startGameBtn" disabled>شروع بازی</button>
+    <button type="submit" id="startGameBtn">شروع بازی</button>
   </form>
 </div>
 
 <div id="appShell">
 <header>
-  <h1 id="mainTitle">⚽ آزمون پنالتی</h1>
+  <h1 id="mainTitle">⚽ آزمون قرآن — درس ۴ - جلسه ۱</h1>
   <div class="score">
     <div class="pill">حالت: <b id="modeLabel">تک‌نفره آفلاین</b></div>
-    <div class="pill timer" id="timerPill">زمان: <b id="timerVal">۳۰</b>ث</div>
-    <div class="pill">سوال <b id="qn">۱</b>/<b id="qt">۰</b></div>
+    <div class="pill timer" id="timerPill" style="display: none;">زمان: <b id="timerVal">۳۰</b>ث</div>
+    <div class="pill">سوال <b id="qn">۱</b>/<b id="qt">۱۰</b></div>
     <div class="pill">گل شما <b id="goals">۰</b></div>
-    <button class="btn" onclick="openLoginModal()">👤 تغییر بازیکن / حالت</button>
-    <button class="btn" onclick="toggleEnv()">🌤️ چمن و آب‌وهوا</button>
-    <button class="btn" id="sndBtn" onclick="toggleSnd()">🔊 صدا</button>
-    <button class="btn" onclick="openEd()">✏️ ویرایش سوالات</button>
+    <button class="btn" onclick="openLoginModal()">👤 تغییر بازیکن</button>
+    <button class="btn" onclick="toggleEnv()">🌤️ آب‌وهوا</button>
+    <button class="btn" id="sndBtn" onclick="toggleSnd()">🔇 صدا</button>
+    
   </div>
 </header>
 
@@ -390,161 +420,162 @@ button,select{font-family:inherit;cursor:pointer}
  <label>تماشاگران <input type="range" id="v_crowd" min="0" max="1" step=".05" oninput="sfxSet()"></label>
 </div>
 
+<div id="mainGrid">
 <div id="stage">
-<div class="player-tag right" id="tagRight">
-  <div class="pt-name" id="tagRightName"></div>
-  <div class="pt-sub" id="tagRightMeta"></div>
+<div class="player-tag right" id="tagRight" style="display: flex;">
+  <div class="pt-name" id="tagRightName">یسبیس</div>
+  <div class="pt-sub" id="tagRightMeta">شما • پایه هفتم • شعبه ۱</div>
 </div>
-<div class="player-tag left" id="tagLeft">
+<div class="player-tag left" id="tagLeft" style="display: none;">
   <div class="pt-name" id="tagLeftName"></div>
   <div class="pt-sub" id="tagLeftMeta"></div>
 </div>
 <div id="turnBar" style="display:none"></div>
 
-<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+<svg id="arenaSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop id="skyStop0" offset="0" stop-color="#02050e"/><stop id="skyStop1" offset=".45" stop-color="#071329"/><stop id="skyStop2" offset=".85" stop-color="#0e2447"/><stop id="skyStop3" offset="1" stop-color="#173866"/>
+    <stop id="skyStop0" offset="0" stop-color="#02050e"></stop><stop id="skyStop1" offset=".45" stop-color="#071329"></stop><stop id="skyStop2" offset=".85" stop-color="#0e2447"></stop><stop id="skyStop3" offset="1" stop-color="#173866"></stop>
   </linearGradient>
   <radialGradient id="arenaHaze" cx=".5" cy=".34" r=".68">
-    <stop id="hazeStop0" offset="0" stop-color="#7cc0ff" stop-opacity=".24"/><stop id="hazeStop1" offset=".5" stop-color="#2563eb" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+    <stop id="hazeStop0" offset="0" stop-color="#7cc0ff" stop-opacity=".24"></stop><stop id="hazeStop1" offset=".5" stop-color="#2563eb" stop-opacity=".08"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop>
   </radialGradient>
   <radialGradient id="floodFlare" cx=".5" cy=".5" r=".5">
-    <stop offset="0" stop-color="#ffffff" stop-opacity="1"/><stop offset=".2" stop-color="#e0f2fe" stop-opacity=".8"/><stop offset=".55" stop-color="#60a5fa" stop-opacity=".2"/><stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+    <stop offset="0" stop-color="#ffffff" stop-opacity="1"></stop><stop offset=".2" stop-color="#e0f2fe" stop-opacity=".8"></stop><stop offset=".55" stop-color="#60a5fa" stop-opacity=".2"></stop><stop offset="1" stop-color="#60a5fa" stop-opacity="0"></stop>
   </radialGradient>
-  <linearGradient id="beamL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".22"/><stop offset=".75" stop-color="#bae6fd" stop-opacity=".04"/><stop offset="1" stop-color="#bae6fd" stop-opacity="0"/></linearGradient>
-  <linearGradient id="beamR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".22"/><stop offset=".75" stop-color="#bae6fd" stop-opacity=".04"/><stop offset="1" stop-color="#bae6fd" stop-opacity="0"/></linearGradient>
-  <linearGradient id="tierUpper" x1="0" y1="0" x2="0" y2="1"><stop id="tuStop0" offset="0" stop-color="#09152b"/><stop id="tuStop1" offset=".6" stop-color="#102242"/><stop id="tuStop2" offset="1" stop-color="#060d1c"/></linearGradient>
-  <linearGradient id="tierLower" x1="0" y1="0" x2="0" y2="1"><stop id="tlStop0" offset="0" stop-color="#0c1b36"/><stop id="tlStop1" offset=".7" stop-color="#14294f"/><stop id="tlStop2" offset="1" stop-color="#081224"/></linearGradient>
-  <linearGradient id="roofMetal" x1="0" y1="0" x2="0" y2="1"><stop id="rmStop0" offset="0" stop-color="#040914"/><stop id="rmStop1" offset=".7" stop-color="#0d1b33"/><stop id="rmStop2" offset="1" stop-color="#1e3a63"/></linearGradient>
-  <linearGradient id="turfBase" x1="0" y1="0" x2="0" y2="1"><stop id="tbStop0" offset="0" stop-color="#1b5e24"/><stop id="tbStop1" offset=".35" stop-color="#22702c"/><stop id="tbStop2" offset="1" stop-color="#195721"/></linearGradient>
-  <radialGradient id="turfLight" cx=".5" cy=".54" r=".62"><stop id="tlLight0" offset="0" stop-color="#b7ffbe" stop-opacity=".14"/><stop offset=".6" stop-color="#4ade80" stop-opacity=".04"/><stop offset="1" stop-color="#041707" stop-opacity=".46"/></radialGradient>
-  <radialGradient id="goalAreaWear" cx=".5" cy=".5" r=".5"><stop id="gwStop0" offset="0" stop-color="#5c6b36" stop-opacity=".32"/><stop offset=".65" stop-color="#3b5e28" stop-opacity=".14"/><stop offset="1" stop-color="#22702c" stop-opacity="0"/></radialGradient>
-  <filter id="grassGrainFine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85 2.4" numOctaves="3" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 0.14   0 0 0 0 0.42   0 0 0 0 0.16   0 0 0 0.22 0"/></filter>
-  <filter id="grassOrganic" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.055" numOctaves="3" seed="7"/><feColorMatrix type="matrix" values="0 0 0 0 0.18   0 0 0 0 0.52   0 0 0 0 0.20   0 0 0 0.16 0"/></filter>
-  <filter id="lineChalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"/></filter>
-  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter>
-  <radialGradient id="shadow"><stop offset="0" stop-color="#020c04" stop-opacity=".72"/><stop offset=".6" stop-color="#020c04" stop-opacity=".28"/><stop offset="1" stop-color="#020c04" stop-opacity="0"/></radialGradient>
-  <radialGradient id="ballG" cx=".34" cy=".28" r=".72"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f7"/><stop offset=".85" stop-color="#b4bfce"/><stop offset="1" stop-color="#64748b"/></radialGradient>
-  <radialGradient id="vign" cx=".5" cy=".48" r=".78"><stop offset=".62" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".58"/></radialGradient>
-  <linearGradient id="postCylV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8"/><stop offset=".28" stop-color="#ffffff"/><stop offset=".55" stop-color="#f8fafc"/><stop offset=".85" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
-  <linearGradient id="postCylH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#f8fafc"/><stop offset=".78" stop-color="#cbd5e1"/><stop offset="1" stop-color="#64748b"/></linearGradient>
-  <linearGradient id="ledBoard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091d38"/><stop offset=".5" stop-color="#143a6e"/><stop offset="1" stop-color="#061326"/></linearGradient>
-  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eab691"/><stop offset=".5" stop-color="#cf8d63"/><stop offset="1" stop-color="#995b37"/></linearGradient>
-  <linearGradient id="kitBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f86f7"/><stop offset=".45" stop-color="#1e4fc2"/><stop offset="1" stop-color="#0f2870"/></linearGradient>
-  <linearGradient id="shortWhite" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#e2e8f0"/><stop offset="1" stop-color="#94a3b8"/></linearGradient>
-  <linearGradient id="kitGK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd452"/><stop offset=".45" stop-color="#f97316"/><stop offset="1" stop-color="#b43c06"/></linearGradient>
-  <linearGradient id="shortDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334155"/><stop offset=".5" stop-color="#1e293b"/><stop offset="1" stop-color="#090d16"/></linearGradient>
-  <linearGradient id="gloveG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".65" stop-color="#d1fae5"/><stop offset="1" stop-color="#34d399"/></linearGradient>
+  <linearGradient id="beamL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".22"></stop><stop offset=".75" stop-color="#bae6fd" stop-opacity=".04"></stop><stop offset="1" stop-color="#bae6fd" stop-opacity="0"></stop></linearGradient>
+  <linearGradient id="beamR" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe" stop-opacity=".22"></stop><stop offset=".75" stop-color="#bae6fd" stop-opacity=".04"></stop><stop offset="1" stop-color="#bae6fd" stop-opacity="0"></stop></linearGradient>
+  <linearGradient id="tierUpper" x1="0" y1="0" x2="0" y2="1"><stop id="tuStop0" offset="0" stop-color="#09152b"></stop><stop id="tuStop1" offset=".6" stop-color="#102242"></stop><stop id="tuStop2" offset="1" stop-color="#060d1c"></stop></linearGradient>
+  <linearGradient id="tierLower" x1="0" y1="0" x2="0" y2="1"><stop id="tlStop0" offset="0" stop-color="#0c1b36"></stop><stop id="tlStop1" offset=".7" stop-color="#14294f"></stop><stop id="tlStop2" offset="1" stop-color="#081224"></stop></linearGradient>
+  <linearGradient id="roofMetal" x1="0" y1="0" x2="0" y2="1"><stop id="rmStop0" offset="0" stop-color="#040914"></stop><stop id="rmStop1" offset=".7" stop-color="#0d1b33"></stop><stop id="rmStop2" offset="1" stop-color="#1e3a63"></stop></linearGradient>
+  <linearGradient id="turfBase" x1="0" y1="0" x2="0" y2="1"><stop id="tbStop0" offset="0" stop-color="#1b5e24"></stop><stop id="tbStop1" offset=".35" stop-color="#22702c"></stop><stop id="tbStop2" offset="1" stop-color="#195721"></stop></linearGradient>
+  <radialGradient id="turfLight" cx=".5" cy=".54" r=".62"><stop id="tlLight0" offset="0" stop-color="#b7ffbe" stop-opacity=".14"></stop><stop offset=".6" stop-color="#4ade80" stop-opacity=".04"></stop><stop offset="1" stop-color="#041707" stop-opacity=".46"></stop></radialGradient>
+  <radialGradient id="goalAreaWear" cx=".5" cy=".5" r=".5"><stop id="gwStop0" offset="0" stop-color="#5c6b36" stop-opacity=".32"></stop><stop offset=".65" stop-color="#3b5e28" stop-opacity=".14"></stop><stop offset="1" stop-color="#22702c" stop-opacity="0"></stop></radialGradient>
+  <filter id="grassGrainFine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85 2.4" numOctaves="3" seed="11"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.14   0 0 0 0 0.42   0 0 0 0 0.16   0 0 0 0.22 0"></feColorMatrix></filter>
+  <filter id="grassOrganic" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.055" numOctaves="3" seed="7"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.18   0 0 0 0 0.52   0 0 0 0 0.20   0 0 0 0.16 0"></feColorMatrix></filter>
+  <filter id="lineChalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"></feDisplacementMap></filter>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"></feGaussianBlur></filter>
+  <radialGradient id="shadow"><stop offset="0" stop-color="#020c04" stop-opacity=".72"></stop><stop offset=".6" stop-color="#020c04" stop-opacity=".28"></stop><stop offset="1" stop-color="#020c04" stop-opacity="0"></stop></radialGradient>
+  <radialGradient id="ballG" cx=".34" cy=".28" r=".72"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#eef2f7"></stop><stop offset=".85" stop-color="#b4bfce"></stop><stop offset="1" stop-color="#64748b"></stop></radialGradient>
+  <radialGradient id="vign" cx=".5" cy=".48" r=".78"><stop offset=".62" stop-color="#000" stop-opacity="0"></stop><stop offset="1" stop-color="#000" stop-opacity=".58"></stop></radialGradient>
+  <linearGradient id="postCylV" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#94a3b8"></stop><stop offset=".28" stop-color="#ffffff"></stop><stop offset=".55" stop-color="#f8fafc"></stop><stop offset=".85" stop-color="#cbd5e1"></stop><stop offset="1" stop-color="#64748b"></stop></linearGradient>
+  <linearGradient id="postCylH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".35" stop-color="#f8fafc"></stop><stop offset=".78" stop-color="#cbd5e1"></stop><stop offset="1" stop-color="#64748b"></stop></linearGradient>
+  <linearGradient id="ledBoard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#091d38"></stop><stop offset=".5" stop-color="#143a6e"></stop><stop offset="1" stop-color="#061326"></stop></linearGradient>
+  <linearGradient id="skin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eab691"></stop><stop offset=".5" stop-color="#cf8d63"></stop><stop offset="1" stop-color="#995b37"></stop></linearGradient>
+  <linearGradient id="kitBlue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f86f7"></stop><stop offset=".45" stop-color="#1e4fc2"></stop><stop offset="1" stop-color="#0f2870"></stop></linearGradient>
+  <linearGradient id="shortWhite" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".6" stop-color="#e2e8f0"></stop><stop offset="1" stop-color="#94a3b8"></stop></linearGradient>
+  <linearGradient id="kitGK" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd452"></stop><stop offset=".45" stop-color="#f97316"></stop><stop offset="1" stop-color="#b43c06"></stop></linearGradient>
+  <linearGradient id="shortDark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#334155"></stop><stop offset=".5" stop-color="#1e293b"></stop><stop offset="1" stop-color="#090d16"></stop></linearGradient>
+  <linearGradient id="gloveG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"></stop><stop offset=".65" stop-color="#d1fae5"></stop><stop offset="1" stop-color="#34d399"></stop></linearGradient>
 </defs>
 
-<rect width="1600" height="900" fill="url(#sky)"/>
-<rect width="1600" height="900" fill="url(#arenaHaze)"/>
-<g id="sunDisc" opacity="0" pointer-events="none"><circle cx="1320" cy="115" r="95" fill="#fde047" opacity=".18"/><circle cx="1320" cy="115" r="46" fill="#fef08a"/></g>
+<rect width="1600" height="900" fill="url(#sky)"></rect>
+<rect width="1600" height="900" fill="url(#arenaHaze)"></rect>
+<g id="sunDisc" opacity="0" pointer-events="none"><circle cx="1320" cy="115" r="95" fill="#fde047" opacity=".18"></circle><circle cx="1320" cy="115" r="46" fill="#fef08a"></circle></g>
 
 <g id="stadiumBowl">
-  <path d="M-40 58 Q800 12 1640 58 L1640 245 Q800 218 -40 245 Z" fill="url(#tierUpper)"/>
-  <g fill="#040812" opacity=".85"><rect x="140" y="165" width="34" height="26" rx="4"/><rect x="360" y="155" width="36" height="26" rx="4"/><rect x="580" y="148" width="36" height="26" rx="4"/><rect x="984" y="148" width="36" height="26" rx="4"/><rect x="1204" y="155" width="36" height="26" rx="4"/><rect x="1426" y="165" width="34" height="26" rx="4"/></g>
+  <path d="M-40 58 Q800 12 1640 58 L1640 245 Q800 218 -40 245 Z" fill="url(#tierUpper)"></path>
+  <g fill="#040812" opacity=".85"><rect x="140" y="165" width="34" height="26" rx="4"></rect><rect x="360" y="155" width="36" height="26" rx="4"></rect><rect x="580" y="148" width="36" height="26" rx="4"></rect><rect x="984" y="148" width="36" height="26" rx="4"></rect><rect x="1204" y="155" width="36" height="26" rx="4"></rect><rect x="1426" y="165" width="34" height="26" rx="4"></rect></g>
   <g id="crowdUpper"></g>
-  <path d="M-40 242 Q800 215 1640 242 L1640 274 Q800 250 -40 274 Z" fill="#060e1f"/>
-  <path d="M-40 247 Q800 220 1640 247 L1640 266 Q800 242 -40 266 Z" fill="#0f294d" stroke="#38bdf8" stroke-width="1" stroke-opacity=".4"/>
+  <path d="M-40 242 Q800 215 1640 242 L1640 274 Q800 250 -40 274 Z" fill="#060e1f"></path>
+  <path d="M-40 247 Q800 220 1640 247 L1640 266 Q800 242 -40 266 Z" fill="#0f294d" stroke="#38bdf8" stroke-width="1" stroke-opacity=".4"></path>
   <text x="800" y="246" fill="#7dd3fc" font-size="11" font-weight="900" text-anchor="middle" letter-spacing="14" opacity=".85">WORLD PENALTY ARENA • CAPACITY 85,000 • LIVE FINAL</text>
-  <path d="M-40 272 Q800 248 1640 272 L1640 375 L-40 375 Z" fill="url(#tierLower)"/>
+  <path d="M-40 272 Q800 248 1640 272 L1640 375 L-40 375 Z" fill="url(#tierLower)"></path>
   <g id="crowdLower"></g>
-  <g stroke="#f59e0b" stroke-width="3" opacity=".35"><line x1="157" y1="68" x2="115" y2="370"/><line x1="378" y1="54" x2="352" y2="370"/><line x1="598" y1="45" x2="585" y2="370"/><line x1="1002" y1="45" x2="1015" y2="370"/><line x1="1222" y1="54" x2="1248" y2="370"/><line x1="1443" y1="68" x2="1485" y2="370"/></g>
-  <g opacity=".85"><rect x="180" y="352" width="110" height="14" rx="2" fill="#1d4ed8"/><rect x="295" y="352" width="85" height="14" rx="2" fill="#eab308"/><rect x="460" y="352" width="120" height="14" rx="2" fill="#dc2626"/><rect x="1020" y="352" width="120" height="14" rx="2" fill="#16a34a"/><rect x="1220" y="352" width="95" height="14" rx="2" fill="#2563eb"/><rect x="1325" y="352" width="105" height="14" rx="2" fill="#f97316"/></g>
-  <path d="M-50 0 L1650 0 L1650 86 Q800 22 -50 86 Z" fill="url(#roofMetal)"/>
-  <path d="M-50 84 Q800 20 1650 84" stroke="#335c94" stroke-width="4" fill="none"/>
-  <path d="M-50 66 Q800 4 1650 66" stroke="#1e3a63" stroke-width="2" fill="none" stroke-dasharray="18 10"/>
-  <g id="stadiumSnowCap" opacity="0" pointer-events="none"><path d="M-50 78 Q800 14 1650 78 L1650 88 Q800 24 -50 88 Z" fill="#f8fafc" opacity=".88"/><path d="M-40 268 Q800 244 1640 268 L1640 275 Q800 251 -40 275 Z" fill="#f1f5f9" opacity=".65"/></g>
-  <g id="floodBeams"><polygon points="165,64 740,465 10,465" fill="url(#beamL)"/><polygon points="460,44 920,465 240,465" fill="url(#beamL)" opacity=".6"/><polygon points="1435,64 1590,465 860,465" fill="url(#beamR)"/><polygon points="1140,44 1360,465 680,465" fill="url(#beamR)" opacity=".6"/></g>
-  <g id="floodlights"><circle cx="165" cy="64" r="145" fill="url(#floodFlare)"/><rect x="132" y="50" width="66" height="22" rx="4" fill="#cbd5e1"/><rect x="137" y="54" width="56" height="14" rx="2" fill="#fff"/><circle cx="460" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"/><rect x="434" y="33" width="52" height="18" rx="4" fill="#cbd5e1"/><rect x="438" y="36" width="44" height="12" rx="2" fill="#fff"/><circle cx="1140" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"/><rect x="1114" y="33" width="52" height="18" rx="4" fill="#cbd5e1"/><rect x="1118" y="36" width="44" height="12" rx="2" fill="#fff"/><circle cx="1435" cy="64" r="145" fill="url(#floodFlare)"/><rect x="1402" y="50" width="66" height="22" rx="4" fill="#cbd5e1"/><rect x="1407" y="54" width="56" height="14" rx="2" fill="#fff"/></g>
+  <g stroke="#f59e0b" stroke-width="3" opacity=".35"><line x1="157" y1="68" x2="115" y2="370"></line><line x1="378" y1="54" x2="352" y2="370"></line><line x1="598" y1="45" x2="585" y2="370"></line><line x1="1002" y1="45" x2="1015" y2="370"></line><line x1="1222" y1="54" x2="1248" y2="370"></line><line x1="1443" y1="68" x2="1485" y2="370"></line></g>
+  <g opacity=".85"><rect x="180" y="352" width="110" height="14" rx="2" fill="#1d4ed8"></rect><rect x="295" y="352" width="85" height="14" rx="2" fill="#eab308"></rect><rect x="460" y="352" width="120" height="14" rx="2" fill="#dc2626"></rect><rect x="1020" y="352" width="120" height="14" rx="2" fill="#16a34a"></rect><rect x="1220" y="352" width="95" height="14" rx="2" fill="#2563eb"></rect><rect x="1325" y="352" width="105" height="14" rx="2" fill="#f97316"></rect></g>
+  <path d="M-50 0 L1650 0 L1650 86 Q800 22 -50 86 Z" fill="url(#roofMetal)"></path>
+  <path d="M-50 84 Q800 20 1650 84" stroke="#335c94" stroke-width="4" fill="none"></path>
+  <path d="M-50 66 Q800 4 1650 66" stroke="#1e3a63" stroke-width="2" fill="none" stroke-dasharray="18 10"></path>
+  <g id="stadiumSnowCap" opacity="0" pointer-events="none"><path d="M-50 78 Q800 14 1650 78 L1650 88 Q800 24 -50 88 Z" fill="#f8fafc" opacity=".88"></path><path d="M-40 268 Q800 244 1640 268 L1640 275 Q800 251 -40 275 Z" fill="#f1f5f9" opacity=".65"></path></g>
+  <g id="floodBeams"><polygon points="165,64 740,465 10,465" fill="url(#beamL)"></polygon><polygon points="460,44 920,465 240,465" fill="url(#beamL)" opacity=".6"></polygon><polygon points="1435,64 1590,465 860,465" fill="url(#beamR)"></polygon><polygon points="1140,44 1360,465 680,465" fill="url(#beamR)" opacity=".6"></polygon></g>
+  <g id="floodlights"><circle cx="165" cy="64" r="145" fill="url(#floodFlare)"></circle><rect x="132" y="50" width="66" height="22" rx="4" fill="#cbd5e1"></rect><rect x="137" y="54" width="56" height="14" rx="2" fill="#fff"></rect><circle cx="460" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"></circle><rect x="434" y="33" width="52" height="18" rx="4" fill="#cbd5e1"></rect><rect x="438" y="36" width="44" height="12" rx="2" fill="#fff"></rect><circle cx="1140" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"></circle><rect x="1114" y="33" width="52" height="18" rx="4" fill="#cbd5e1"></rect><rect x="1118" y="36" width="44" height="12" rx="2" fill="#fff"></rect><circle cx="1435" cy="64" r="145" fill="url(#floodFlare)"></circle><rect x="1402" y="50" width="66" height="22" rx="4" fill="#cbd5e1"></rect><rect x="1407" y="54" width="56" height="14" rx="2" fill="#fff"></rect></g>
 </g>
 
-<g id="ads"><rect y="367" width="1600" height="44" fill="#050b17"/><rect y="370" width="1600" height="35" fill="url(#ledBoard)"/><line x1="0" y1="370" x2="1600" y2="370" stroke="#38bdf8" stroke-width="2" opacity=".75"/><line x1="0" y1="405" x2="1600" y2="405" stroke="#020617" stroke-width="2.5"/><text x="800" y="394" fill="#ffd54a" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="20">QUIZ • CUP • 2026 • PENALTY • CHAMPIONSHIP</text></g>
+<g id="ads"><rect y="367" width="1600" height="44" fill="#050b17"></rect><rect y="370" width="1600" height="35" fill="url(#ledBoard)"></rect><line x1="0" y1="370" x2="1600" y2="370" stroke="#38bdf8" stroke-width="2" opacity=".75"></line><line x1="0" y1="405" x2="1600" y2="405" stroke="#020617" stroke-width="2.5"></line><text x="800" y="394" fill="#ffd54a" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="20">QUIZ • CUP • 2026 • PENALTY • CHAMPIONSHIP</text></g>
 
-<rect x="0" y="411" width="1600" height="489" fill="url(#turfBase)"/>
+<rect x="0" y="411" width="1600" height="489" fill="url(#turfBase)"></rect>
 <g id="stripes"></g>
-<rect x="0" y="411" width="1600" height="489" filter="url(#grassOrganic)"/>
-<rect x="0" y="411" width="1600" height="489" filter="url(#grassGrainFine)"/>
-<rect id="rainGloss" x="0" y="411" width="1600" height="489" fill="#93c5fd" opacity="0" pointer-events="none"/>
-<rect x="0" y="411" width="1600" height="22" fill="#38bdf8" opacity=".08"/>
-<ellipse cx="800" cy="448" rx="185" ry="20" fill="url(#goalAreaWear)"/>
-<ellipse cx="800" cy="602" rx="52" ry="12" fill="url(#goalAreaWear)"/>
-<rect x="0" y="411" width="1600" height="489" fill="url(#turfLight)"/>
+<rect x="0" y="411" width="1600" height="489" filter="url(#grassOrganic)"></rect>
+<rect x="0" y="411" width="1600" height="489" filter="url(#grassGrainFine)"></rect>
+<rect id="rainGloss" x="0" y="411" width="1600" height="489" fill="#93c5fd" opacity="0" pointer-events="none"></rect>
+<rect x="0" y="411" width="1600" height="22" fill="#38bdf8" opacity=".08"></rect>
+<ellipse cx="800" cy="448" rx="185" ry="20" fill="url(#goalAreaWear)"></ellipse>
+<ellipse cx="800" cy="602" rx="52" ry="12" fill="url(#goalAreaWear)"></ellipse>
+<rect x="0" y="411" width="1600" height="489" fill="url(#turfLight)"></rect>
 
-<g transform="translate(55 414)"><line x1="0" y1="0" x2="-3" y2="-40" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/><path d="M-3 -40 L17 -33 L-2 -25 Z" fill="#ffd54a"/></g>
-<g transform="translate(1545 414)"><line x1="0" y1="0" x2="3" y2="-40" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"/><path d="M3 -40 L-17 -33 L2 -25 Z" fill="#ffd54a"/></g>
+<g transform="translate(55 414)"><line x1="0" y1="0" x2="-3" y2="-40" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"></line><path d="M-3 -40 L17 -33 L-2 -25 Z" fill="#ffd54a"></path></g>
+<g transform="translate(1545 414)"><line x1="0" y1="0" x2="3" y2="-40" stroke="#f8fafc" stroke-width="2.8" stroke-linecap="round"></line><path d="M3 -40 L-17 -33 L2 -25 Z" fill="#ffd54a"></path></g>
 <g id="lines" fill="none" stroke="#f1f5f9" stroke-linecap="round" filter="url(#lineChalk)" opacity=".92"></g>
-<g id="spot"></g>
+<g id="spot"><ellipse cx="800" cy="768.9090909090909" rx="19.086363636363632" ry="7.185454545454544" fill="#f8fafc" opacity=".95"></ellipse></g>
 
 <g id="goal">
-  <polygon id="gFloorShadow" points="535,442 562,427 1038,427 1065,442" fill="#031207" opacity=".45"/>
-  <ellipse id="gGroundEllipse" cx="800" cy="443" rx="285" ry="9.5" fill="#020c05" opacity=".4"/>
-  <line id="gBackSupportL" x1="562" y1="278" x2="518" y2="425" stroke="#94a3b8" stroke-width="2" opacity=".55"/>
-  <line id="gBackSupportR" x1="1038" y1="278" x2="1082" y2="425" stroke="#94a3b8" stroke-width="2" opacity=".55"/>
-  <path id="gBackFrame" d="M562 427 L562 278 L1038 278 L1038 427" stroke="#cbd5e1" stroke-width="3.2" fill="none" opacity=".75"/>
-  <line id="gTopBarL" x1="535" y1="275" x2="562" y2="278" stroke="#e2e8f0" stroke-width="4.5"/>
-  <line id="gTopBarR" x1="1065" y1="275" x2="1038" y2="278" stroke="#e2e8f0" stroke-width="4.5"/>
-  <line id="gBotBarL" x1="535" y1="442" x2="562" y2="427" stroke="#cbd5e1" stroke-width="3.5"/>
-  <line id="gBotBarR" x1="1065" y1="442" x2="1038" y2="427" stroke="#cbd5e1" stroke-width="3.5"/>
-  <path id="netSides" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.1"/>
-  <path id="netMesh" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.25"/>
-  <g id="netBulge" opacity="0"><ellipse id="gNetBulgeEl" cx="800" cy="356" rx="135" ry="82" fill="#fff" opacity=".1"/></g>
-  <rect id="gPostL" x="528" y="271" width="14" height="172" rx="3" fill="url(#postCylV)"/>
-  <rect id="gPostR" x="1058" y="271" width="14" height="172" rx="3" fill="url(#postCylV)"/>
-  <rect id="gCrossbar" x="528" y="268" width="544" height="14" rx="4" fill="url(#postCylH)"/>
-  <circle id="gCornerL" cx="535" cy="275" r="7" fill="#ffffff"/><circle id="gCornerR" cx="1065" cy="275" r="7" fill="#ffffff"/>
-  <rect id="gBaseL" x="527" y="438" width="16" height="4.5" rx="1" fill="#1e293b"/><rect id="gBaseR" x="1057" y="438" width="16" height="4.5" rx="1" fill="#1e293b"/>
+  <polygon id="gFloorShadow" points="350.0,438.0 396.0,410.0 1204.0,410.0 1250.0,438.0" fill="#031207" opacity=".45"></polygon>
+  <ellipse id="gGroundEllipse" cx="800" cy="439.0" rx="486.0" ry="9.5" fill="#020c05" opacity=".4"></ellipse>
+  <line id="gBackSupportL" x1="396.0" y1="160.0" x2="320.0" y2="408.0" stroke="#94a3b8" stroke-width="2" opacity=".55"></line>
+  <line id="gBackSupportR" x1="1204.0" y1="160.0" x2="1280.0" y2="408.0" stroke="#94a3b8" stroke-width="2" opacity=".55"></line>
+  <path id="gBackFrame" d="M396.0 410.0 L396.0 160.0 L1204.0 160.0 L1204.0 410.0" stroke="#cbd5e1" stroke-width="3.2" fill="none" opacity=".75"></path>
+  <line id="gTopBarL" x1="350.0" y1="154.0" x2="396.0" y2="160.0" stroke="#e2e8f0" stroke-width="4.5"></line>
+  <line id="gTopBarR" x1="1250.0" y1="154.0" x2="1204.0" y2="160.0" stroke="#e2e8f0" stroke-width="4.5"></line>
+  <line id="gBotBarL" x1="350.0" y1="438.0" x2="396.0" y2="410.0" stroke="#cbd5e1" stroke-width="3.5"></line>
+  <line id="gBotBarR" x1="1250.0" y1="438.0" x2="1204.0" y2="410.0" stroke="#cbd5e1" stroke-width="3.5"></line>
+  <path id="netSides" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="1.1" d="M387.5 154.0L429.7 160.0M425.0 154.0L463.3 160.0M462.5 154.0L497.0 160.0M500.0 154.0L530.7 160.0M537.5 154.0L564.3 160.0M575.0 154.0L598.0 160.0M612.5 154.0L631.7 160.0M650.0 154.0L665.3 160.0M687.5 154.0L699.0 160.0M725.0 154.0L732.7 160.0M762.5 154.0L766.3 160.0M800.0 154.0L800.0 160.0M837.5 154.0L833.7 160.0M875.0 154.0L867.3 160.0M912.5 154.0L901.0 160.0M950.0 154.0L934.7 160.0M987.5 154.0L968.3 160.0M1025.0 154.0L1002.0 160.0M1062.5 154.0L1035.7 160.0M1100.0 154.0L1069.3 160.0M1137.5 154.0L1103.0 160.0M1175.0 154.0L1136.7 160.0M1212.5 154.0L1170.3 160.0M357.7 155.0L1242.3 155.0M365.3 156.0L1234.7 156.0M373.0 157.0L1227.0 157.0M380.7 158.0L1219.3 158.0M388.3 159.0L1211.7 159.0M350.0 174.3L396.0 177.9M1250.0 174.3L1204.0 177.9M350.0 194.6L396.0 195.7M1250.0 194.6L1204.0 195.7M350.0 214.9L396.0 213.6M1250.0 214.9L1204.0 213.6M350.0 235.1L396.0 231.4M1250.0 235.1L1204.0 231.4M350.0 255.4L396.0 249.3M1250.0 255.4L1204.0 249.3M350.0 275.7L396.0 267.1M1250.0 275.7L1204.0 267.1M350.0 296.0L396.0 285.0M1250.0 296.0L1204.0 285.0M350.0 316.3L396.0 302.9M1250.0 316.3L1204.0 302.9M350.0 336.6L396.0 320.7M1250.0 336.6L1204.0 320.7M350.0 356.9L396.0 338.6M1250.0 356.9L1204.0 338.6M350.0 377.1L396.0 356.4M1250.0 377.1L1204.0 356.4M350.0 397.4L396.0 374.3M1250.0 397.4L1204.0 374.3M350.0 417.7L396.0 392.1M1250.0 417.7L1204.0 392.1M357.7 155.0L357.7 433.3M1242.3 155.0L1242.3 433.3M365.3 156.0L365.3 428.7M1234.7 156.0L1234.7 428.7M373.0 157.0L373.0 424.0M1227.0 157.0L1227.0 424.0M380.7 158.0L380.7 419.3M1219.3 158.0L1219.3 419.3M388.3 159.0L388.3 414.7M1211.7 159.0L1211.7 414.7"></path>
+  <path id="netMesh" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.25" d="M396.0,160.0L420.5,160.0L445.0,160.0L469.5,160.0L493.9,160.0L518.4,160.0L542.9,160.0L567.4,160.0L591.9,160.0L616.4,160.0L640.8,160.0L665.3,160.0L689.8,160.0L714.3,160.0L738.8,160.0L763.3,160.0L787.8,160.0L812.2,160.0L836.7,160.0L861.2,160.0L885.7,160.0L910.2,160.0L934.7,160.0L959.2,160.0L983.6,160.0L1008.1,160.0L1032.6,160.0L1057.1,160.0L1081.6,160.0L1106.1,160.0L1130.5,160.0L1155.0,160.0L1179.5,160.0L1204.0,160.0M396.0,179.2L420.5,179.2L445.0,179.2L469.5,179.2L493.9,179.2L518.4,179.2L542.9,179.2L567.4,179.2L591.9,179.2L616.4,179.2L640.8,179.2L665.3,179.2L689.8,179.2L714.3,179.2L738.8,179.2L763.3,179.2L787.8,179.2L812.2,179.2L836.7,179.2L861.2,179.2L885.7,179.2L910.2,179.2L934.7,179.2L959.2,179.2L983.6,179.2L1008.1,179.2L1032.6,179.2L1057.1,179.2L1081.6,179.2L1106.1,179.2L1130.5,179.2L1155.0,179.2L1179.5,179.2L1204.0,179.2M396.0,198.5L420.5,198.5L445.0,198.5L469.5,198.5L493.9,198.5L518.4,198.5L542.9,198.5L567.4,198.5L591.9,198.5L616.4,198.5L640.8,198.5L665.3,198.5L689.8,198.5L714.3,198.5L738.8,198.5L763.3,198.5L787.8,198.5L812.2,198.5L836.7,198.5L861.2,198.5L885.7,198.5L910.2,198.5L934.7,198.5L959.2,198.5L983.6,198.5L1008.1,198.5L1032.6,198.5L1057.1,198.5L1081.6,198.5L1106.1,198.5L1130.5,198.5L1155.0,198.5L1179.5,198.5L1204.0,198.5M396.0,217.7L420.5,217.7L445.0,217.7L469.5,217.7L493.9,217.7L518.4,217.7L542.9,217.7L567.4,217.7L591.9,217.7L616.4,217.7L640.8,217.7L665.3,217.7L689.8,217.7L714.3,217.7L738.8,217.7L763.3,217.7L787.8,217.7L812.2,217.7L836.7,217.7L861.2,217.7L885.7,217.7L910.2,217.7L934.7,217.7L959.2,217.7L983.6,217.7L1008.1,217.7L1032.6,217.7L1057.1,217.7L1081.6,217.7L1106.1,217.7L1130.5,217.7L1155.0,217.7L1179.5,217.7L1204.0,217.7M396.0,236.9L420.5,236.9L445.0,236.9L469.5,236.9L493.9,236.9L518.4,236.9L542.9,236.9L567.4,236.9L591.9,236.9L616.4,236.9L640.8,236.9L665.3,236.9L689.8,236.9L714.3,236.9L738.8,236.9L763.3,236.9L787.8,236.9L812.2,236.9L836.7,236.9L861.2,236.9L885.7,236.9L910.2,236.9L934.7,236.9L959.2,236.9L983.6,236.9L1008.1,236.9L1032.6,236.9L1057.1,236.9L1081.6,236.9L1106.1,236.9L1130.5,236.9L1155.0,236.9L1179.5,236.9L1204.0,236.9M396.0,256.2L420.5,256.2L445.0,256.2L469.5,256.2L493.9,256.2L518.4,256.2L542.9,256.2L567.4,256.2L591.9,256.2L616.4,256.2L640.8,256.2L665.3,256.2L689.8,256.2L714.3,256.2L738.8,256.2L763.3,256.2L787.8,256.2L812.2,256.2L836.7,256.2L861.2,256.2L885.7,256.2L910.2,256.2L934.7,256.2L959.2,256.2L983.6,256.2L1008.1,256.2L1032.6,256.2L1057.1,256.2L1081.6,256.2L1106.1,256.2L1130.5,256.2L1155.0,256.2L1179.5,256.2L1204.0,256.2M396.0,275.4L420.5,275.4L445.0,275.4L469.5,275.4L493.9,275.4L518.4,275.4L542.9,275.4L567.4,275.4L591.9,275.4L616.4,275.4L640.8,275.4L665.3,275.4L689.8,275.4L714.3,275.4L738.8,275.4L763.3,275.4L787.8,275.4L812.2,275.4L836.7,275.4L861.2,275.4L885.7,275.4L910.2,275.4L934.7,275.4L959.2,275.4L983.6,275.4L1008.1,275.4L1032.6,275.4L1057.1,275.4L1081.6,275.4L1106.1,275.4L1130.5,275.4L1155.0,275.4L1179.5,275.4L1204.0,275.4M396.0,294.6L420.5,294.6L445.0,294.6L469.5,294.6L493.9,294.6L518.4,294.6L542.9,294.6L567.4,294.6L591.9,294.6L616.4,294.6L640.8,294.6L665.3,294.6L689.8,294.6L714.3,294.6L738.8,294.6L763.3,294.6L787.8,294.6L812.2,294.6L836.7,294.6L861.2,294.6L885.7,294.6L910.2,294.6L934.7,294.6L959.2,294.6L983.6,294.6L1008.1,294.6L1032.6,294.6L1057.1,294.6L1081.6,294.6L1106.1,294.6L1130.5,294.6L1155.0,294.6L1179.5,294.6L1204.0,294.6M396.0,313.8L420.5,313.8L445.0,313.8L469.5,313.8L493.9,313.8L518.4,313.8L542.9,313.8L567.4,313.8L591.9,313.8L616.4,313.8L640.8,313.8L665.3,313.8L689.8,313.8L714.3,313.8L738.8,313.8L763.3,313.8L787.8,313.8L812.2,313.8L836.7,313.8L861.2,313.8L885.7,313.8L910.2,313.8L934.7,313.8L959.2,313.8L983.6,313.8L1008.1,313.8L1032.6,313.8L1057.1,313.8L1081.6,313.8L1106.1,313.8L1130.5,313.8L1155.0,313.8L1179.5,313.8L1204.0,313.8M396.0,333.1L420.5,333.1L445.0,333.1L469.5,333.1L493.9,333.1L518.4,333.1L542.9,333.1L567.4,333.1L591.9,333.1L616.4,333.1L640.8,333.1L665.3,333.1L689.8,333.1L714.3,333.1L738.8,333.1L763.3,333.1L787.8,333.1L812.2,333.1L836.7,333.1L861.2,333.1L885.7,333.1L910.2,333.1L934.7,333.1L959.2,333.1L983.6,333.1L1008.1,333.1L1032.6,333.1L1057.1,333.1L1081.6,333.1L1106.1,333.1L1130.5,333.1L1155.0,333.1L1179.5,333.1L1204.0,333.1M396.0,352.3L420.5,352.3L445.0,352.3L469.5,352.3L493.9,352.3L518.4,352.3L542.9,352.3L567.4,352.3L591.9,352.3L616.4,352.3L640.8,352.3L665.3,352.3L689.8,352.3L714.3,352.3L738.8,352.3L763.3,352.3L787.8,352.3L812.2,352.3L836.7,352.3L861.2,352.3L885.7,352.3L910.2,352.3L934.7,352.3L959.2,352.3L983.6,352.3L1008.1,352.3L1032.6,352.3L1057.1,352.3L1081.6,352.3L1106.1,352.3L1130.5,352.3L1155.0,352.3L1179.5,352.3L1204.0,352.3M396.0,371.5L420.5,371.5L445.0,371.5L469.5,371.5L493.9,371.5L518.4,371.5L542.9,371.5L567.4,371.5L591.9,371.5L616.4,371.5L640.8,371.5L665.3,371.5L689.8,371.5L714.3,371.5L738.8,371.5L763.3,371.5L787.8,371.5L812.2,371.5L836.7,371.5L861.2,371.5L885.7,371.5L910.2,371.5L934.7,371.5L959.2,371.5L983.6,371.5L1008.1,371.5L1032.6,371.5L1057.1,371.5L1081.6,371.5L1106.1,371.5L1130.5,371.5L1155.0,371.5L1179.5,371.5L1204.0,371.5M396.0,390.8L420.5,390.8L445.0,390.8L469.5,390.8L493.9,390.8L518.4,390.8L542.9,390.8L567.4,390.8L591.9,390.8L616.4,390.8L640.8,390.8L665.3,390.8L689.8,390.8L714.3,390.8L738.8,390.8L763.3,390.8L787.8,390.8L812.2,390.8L836.7,390.8L861.2,390.8L885.7,390.8L910.2,390.8L934.7,390.8L959.2,390.8L983.6,390.8L1008.1,390.8L1032.6,390.8L1057.1,390.8L1081.6,390.8L1106.1,390.8L1130.5,390.8L1155.0,390.8L1179.5,390.8L1204.0,390.8M396.0,410.0L420.5,410.0L445.0,410.0L469.5,410.0L493.9,410.0L518.4,410.0L542.9,410.0L567.4,410.0L591.9,410.0L616.4,410.0L640.8,410.0L665.3,410.0L689.8,410.0L714.3,410.0L738.8,410.0L763.3,410.0L787.8,410.0L812.2,410.0L836.7,410.0L861.2,410.0L885.7,410.0L910.2,410.0L934.7,410.0L959.2,410.0L983.6,410.0L1008.1,410.0L1032.6,410.0L1057.1,410.0L1081.6,410.0L1106.1,410.0L1130.5,410.0L1155.0,410.0L1179.5,410.0L1204.0,410.0M396.0,160.0L396.0,179.2L396.0,198.5L396.0,217.7L396.0,236.9L396.0,256.2L396.0,275.4L396.0,294.6L396.0,313.8L396.0,333.1L396.0,352.3L396.0,371.5L396.0,390.8L396.0,410.0M420.5,160.0L420.5,179.2L420.5,198.5L420.5,217.7L420.5,236.9L420.5,256.2L420.5,275.4L420.5,294.6L420.5,313.8L420.5,333.1L420.5,352.3L420.5,371.5L420.5,390.8L420.5,410.0M445.0,160.0L445.0,179.2L445.0,198.5L445.0,217.7L445.0,236.9L445.0,256.2L445.0,275.4L445.0,294.6L445.0,313.8L445.0,333.1L445.0,352.3L445.0,371.5L445.0,390.8L445.0,410.0M469.5,160.0L469.5,179.2L469.5,198.5L469.5,217.7L469.5,236.9L469.5,256.2L469.5,275.4L469.5,294.6L469.5,313.8L469.5,333.1L469.5,352.3L469.5,371.5L469.5,390.8L469.5,410.0M493.9,160.0L493.9,179.2L493.9,198.5L493.9,217.7L493.9,236.9L493.9,256.2L493.9,275.4L493.9,294.6L493.9,313.8L493.9,333.1L493.9,352.3L493.9,371.5L493.9,390.8L493.9,410.0M518.4,160.0L518.4,179.2L518.4,198.5L518.4,217.7L518.4,236.9L518.4,256.2L518.4,275.4L518.4,294.6L518.4,313.8L518.4,333.1L518.4,352.3L518.4,371.5L518.4,390.8L518.4,410.0M542.9,160.0L542.9,179.2L542.9,198.5L542.9,217.7L542.9,236.9L542.9,256.2L542.9,275.4L542.9,294.6L542.9,313.8L542.9,333.1L542.9,352.3L542.9,371.5L542.9,390.8L542.9,410.0M567.4,160.0L567.4,179.2L567.4,198.5L567.4,217.7L567.4,236.9L567.4,256.2L567.4,275.4L567.4,294.6L567.4,313.8L567.4,333.1L567.4,352.3L567.4,371.5L567.4,390.8L567.4,410.0M591.9,160.0L591.9,179.2L591.9,198.5L591.9,217.7L591.9,236.9L591.9,256.2L591.9,275.4L591.9,294.6L591.9,313.8L591.9,333.1L591.9,352.3L591.9,371.5L591.9,390.8L591.9,410.0M616.4,160.0L616.4,179.2L616.4,198.5L616.4,217.7L616.4,236.9L616.4,256.2L616.4,275.4L616.4,294.6L616.4,313.8L616.4,333.1L616.4,352.3L616.4,371.5L616.4,390.8L616.4,410.0M640.8,160.0L640.8,179.2L640.8,198.5L640.8,217.7L640.8,236.9L640.8,256.2L640.8,275.4L640.8,294.6L640.8,313.8L640.8,333.1L640.8,352.3L640.8,371.5L640.8,390.8L640.8,410.0M665.3,160.0L665.3,179.2L665.3,198.5L665.3,217.7L665.3,236.9L665.3,256.2L665.3,275.4L665.3,294.6L665.3,313.8L665.3,333.1L665.3,352.3L665.3,371.5L665.3,390.8L665.3,410.0M689.8,160.0L689.8,179.2L689.8,198.5L689.8,217.7L689.8,236.9L689.8,256.2L689.8,275.4L689.8,294.6L689.8,313.8L689.8,333.1L689.8,352.3L689.8,371.5L689.8,390.8L689.8,410.0M714.3,160.0L714.3,179.2L714.3,198.5L714.3,217.7L714.3,236.9L714.3,256.2L714.3,275.4L714.3,294.6L714.3,313.8L714.3,333.1L714.3,352.3L714.3,371.5L714.3,390.8L714.3,410.0M738.8,160.0L738.8,179.2L738.8,198.5L738.8,217.7L738.8,236.9L738.8,256.2L738.8,275.4L738.8,294.6L738.8,313.8L738.8,333.1L738.8,352.3L738.8,371.5L738.8,390.8L738.8,410.0M763.3,160.0L763.3,179.2L763.3,198.5L763.3,217.7L763.3,236.9L763.3,256.2L763.3,275.4L763.3,294.6L763.3,313.8L763.3,333.1L763.3,352.3L763.3,371.5L763.3,390.8L763.3,410.0M787.8,160.0L787.8,179.2L787.8,198.5L787.8,217.7L787.8,236.9L787.8,256.2L787.8,275.4L787.8,294.6L787.8,313.8L787.8,333.1L787.8,352.3L787.8,371.5L787.8,390.8L787.8,410.0M812.2,160.0L812.2,179.2L812.2,198.5L812.2,217.7L812.2,236.9L812.2,256.2L812.2,275.4L812.2,294.6L812.2,313.8L812.2,333.1L812.2,352.3L812.2,371.5L812.2,390.8L812.2,410.0M836.7,160.0L836.7,179.2L836.7,198.5L836.7,217.7L836.7,236.9L836.7,256.2L836.7,275.4L836.7,294.6L836.7,313.8L836.7,333.1L836.7,352.3L836.7,371.5L836.7,390.8L836.7,410.0M861.2,160.0L861.2,179.2L861.2,198.5L861.2,217.7L861.2,236.9L861.2,256.2L861.2,275.4L861.2,294.6L861.2,313.8L861.2,333.1L861.2,352.3L861.2,371.5L861.2,390.8L861.2,410.0M885.7,160.0L885.7,179.2L885.7,198.5L885.7,217.7L885.7,236.9L885.7,256.2L885.7,275.4L885.7,294.6L885.7,313.8L885.7,333.1L885.7,352.3L885.7,371.5L885.7,390.8L885.7,410.0M910.2,160.0L910.2,179.2L910.2,198.5L910.2,217.7L910.2,236.9L910.2,256.2L910.2,275.4L910.2,294.6L910.2,313.8L910.2,333.1L910.2,352.3L910.2,371.5L910.2,390.8L910.2,410.0M934.7,160.0L934.7,179.2L934.7,198.5L934.7,217.7L934.7,236.9L934.7,256.2L934.7,275.4L934.7,294.6L934.7,313.8L934.7,333.1L934.7,352.3L934.7,371.5L934.7,390.8L934.7,410.0M959.2,160.0L959.2,179.2L959.2,198.5L959.2,217.7L959.2,236.9L959.2,256.2L959.2,275.4L959.2,294.6L959.2,313.8L959.2,333.1L959.2,352.3L959.2,371.5L959.2,390.8L959.2,410.0M983.6,160.0L983.6,179.2L983.6,198.5L983.6,217.7L983.6,236.9L983.6,256.2L983.6,275.4L983.6,294.6L983.6,313.8L983.6,333.1L983.6,352.3L983.6,371.5L983.6,390.8L983.6,410.0M1008.1,160.0L1008.1,179.2L1008.1,198.5L1008.1,217.7L1008.1,236.9L1008.1,256.2L1008.1,275.4L1008.1,294.6L1008.1,313.8L1008.1,333.1L1008.1,352.3L1008.1,371.5L1008.1,390.8L1008.1,410.0M1032.6,160.0L1032.6,179.2L1032.6,198.5L1032.6,217.7L1032.6,236.9L1032.6,256.2L1032.6,275.4L1032.6,294.6L1032.6,313.8L1032.6,333.1L1032.6,352.3L1032.6,371.5L1032.6,390.8L1032.6,410.0M1057.1,160.0L1057.1,179.2L1057.1,198.5L1057.1,217.7L1057.1,236.9L1057.1,256.2L1057.1,275.4L1057.1,294.6L1057.1,313.8L1057.1,333.1L1057.1,352.3L1057.1,371.5L1057.1,390.8L1057.1,410.0M1081.6,160.0L1081.6,179.2L1081.6,198.5L1081.6,217.7L1081.6,236.9L1081.6,256.2L1081.6,275.4L1081.6,294.6L1081.6,313.8L1081.6,333.1L1081.6,352.3L1081.6,371.5L1081.6,390.8L1081.6,410.0M1106.1,160.0L1106.1,179.2L1106.1,198.5L1106.1,217.7L1106.1,236.9L1106.1,256.2L1106.1,275.4L1106.1,294.6L1106.1,313.8L1106.1,333.1L1106.1,352.3L1106.1,371.5L1106.1,390.8L1106.1,410.0M1130.5,160.0L1130.5,179.2L1130.5,198.5L1130.5,217.7L1130.5,236.9L1130.5,256.2L1130.5,275.4L1130.5,294.6L1130.5,313.8L1130.5,333.1L1130.5,352.3L1130.5,371.5L1130.5,390.8L1130.5,410.0M1155.0,160.0L1155.0,179.2L1155.0,198.5L1155.0,217.7L1155.0,236.9L1155.0,256.2L1155.0,275.4L1155.0,294.6L1155.0,313.8L1155.0,333.1L1155.0,352.3L1155.0,371.5L1155.0,390.8L1155.0,410.0M1179.5,160.0L1179.5,179.2L1179.5,198.5L1179.5,217.7L1179.5,236.9L1179.5,256.2L1179.5,275.4L1179.5,294.6L1179.5,313.8L1179.5,333.1L1179.5,352.3L1179.5,371.5L1179.5,390.8L1179.5,410.0M1204.0,160.0L1204.0,179.2L1204.0,198.5L1204.0,217.7L1204.0,236.9L1204.0,256.2L1204.0,275.4L1204.0,294.6L1204.0,313.8L1204.0,333.1L1204.0,352.3L1204.0,371.5L1204.0,390.8L1204.0,410.0"></path>
+  <g id="netBulge" opacity="0"><ellipse id="gNetBulgeEl" cx="800" cy="296.0" rx="234.0" ry="136.3" fill="#fff" opacity=".1"></ellipse></g>
+  <rect id="gPostL" x="340.3" y="148.2" width="19.5" height="289.8" rx="3" fill="url(#postCylV)"></rect>
+  <rect id="gPostR" x="1240.3" y="148.2" width="19.5" height="289.8" rx="3" fill="url(#postCylV)"></rect>
+  <rect id="gCrossbar" x="340.3" y="144.3" width="919.5" height="19.5" rx="4" fill="url(#postCylH)"></rect>
+  <circle id="gCornerL" cx="350.0" cy="154.0" r="9.7" fill="#ffffff"></circle><circle id="gCornerR" cx="1250.0" cy="154.0" r="9.7" fill="#ffffff"></circle>
+  <rect id="gBaseL" x="338.8" y="433.1" width="22.4" height="6.3" rx="1" fill="#1e293b"></rect><rect id="gBaseR" x="1238.8" y="433.1" width="22.4" height="6.3" rx="1" fill="#1e293b"></rect>
 </g>
 
-<g id="keeperWrap" transform="translate(800 440) scale(0.8)">
- <ellipse id="kShadow" cx="0" cy="2" rx="44" ry="7.5" fill="url(#shadow)"/>
- <g id="gkHip" transform="translate(0 -72)">
-  <g id="gkThighL" transform="translate(-9 2)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"/><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"/><g id="gkShinL" transform="translate(0 31)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"/><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"/><path d="M-9 34 Q-11 42 2 43 L8 43 Q8 35 4 34 Z" fill="#090d16"/><path d="M-8 40 h14" stroke="#ffd54a" stroke-width="1.8"/></g></g>
-  <g id="gkThighR" transform="translate(9 2)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"/><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"/><g id="gkShinR" transform="translate(0 31)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"/><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"/><path d="M-4 34 Q-8 35 -8 43 L-2 43 Q11 42 9 34 Z" fill="#090d16"/><path d="M-6 40 h14" stroke="#ffd54a" stroke-width="1.8"/></g></g>
-  <path d="M-17 -6 L17 -6 L18 12 L0 15 L-18 12 Z" fill="url(#shortDark)"/>
-  <g id="gkTorso">
-    <path d="M-21 -44 Q-22 -50 -10 -52 L10 -52 Q22 -50 21 -44 L18 -4 Q0 0 -18 -4 Z" fill="url(#kitGK)"/>
-    <path d="M-19 -33 L19 -24 M-18 -21 L18 -12" stroke="#000" stroke-opacity=".14" stroke-width="4.5"/>
-    <path d="M-8 -52 L0 -42 L8 -52" fill="none" stroke="#111827" stroke-width="3"/>
+<g id="keeperWrap" transform="translate(800.0 438.0) scale(1)">
+ <ellipse id="kShadow" cx="5.1" cy="2" rx="44" ry="7.5" fill="url(#shadow)"></ellipse>
+ <g id="gkHip" transform="translate(5.1 -65.2) rotate(1.3)">
+  <g id="gkThighL" transform="translate(-9 2) rotate(19.9)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"></path><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"></path><g id="gkShinL" transform="translate(0 31) rotate(-29.1)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"></path><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"></path><path d="M-9 34 Q-11 42 2 43 L8 43 Q8 35 4 34 Z" fill="#090d16"></path><path d="M-8 40 h14" stroke="#ffd54a" stroke-width="1.8"></path></g></g>
+  <g id="gkThighR" transform="translate(9 2) rotate(-19.9)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"></path><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"></path><g id="gkShinR" transform="translate(0 31) rotate(29.1)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"></path><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"></path><path d="M-4 34 Q-8 35 -8 43 L-2 43 Q11 42 9 34 Z" fill="#090d16"></path><path d="M-6 40 h14" stroke="#ffd54a" stroke-width="1.8"></path></g></g>
+  <path d="M-17 -6 L17 -6 L18 12 L0 15 L-18 12 Z" fill="url(#shortDark)"></path>
+  <g id="gkTorso" transform="rotate(4.0)">
+    <path d="M-21 -44 Q-22 -50 -10 -52 L10 -52 Q22 -50 21 -44 L18 -4 Q0 0 -18 -4 Z" fill="url(#kitGK)"></path>
+    <path d="M-19 -33 L19 -24 M-18 -21 L18 -12" stroke="#000" stroke-opacity=".14" stroke-width="4.5"></path>
+    <path d="M-8 -52 L0 -42 L8 -52" fill="none" stroke="#111827" stroke-width="3"></path>
     <text x="0" y="-17" font-size="17" font-weight="900" fill="#111827" text-anchor="middle" font-family="Arial">1</text>
-    <g id="gkArmL" transform="translate(-19 -44)"><path d="M0 0 L-5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"/><g id="gkForearmL" transform="translate(-5 22)"><path d="M0 0 L-3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"/><path d="M-10 18 q-3 -10 4 -11 l10 0 q6 1 3 11 l-3 8 h-11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"/></g></g>
-    <g id="gkArmR" transform="translate(19 -44)"><path d="M0 0 L5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"/><g id="gkForearmR" transform="translate(5 22)"><path d="M0 0 L3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"/><path d="M10 18 q3 -10 -4 -11 l-10 0 q-6 1 -3 11 l3 8 h11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"/></g></g>
-    <g id="gkHead" transform="translate(0 -53)"><rect x="-4.5" y="-5" width="9" height="7" fill="#b8774f"/><ellipse cx="0" cy="-15" rx="10.5" ry="12.5" fill="url(#skin)"/><path d="M-11.5 -17 Q-11 -30 0 -29.5 Q11 -30 11.5 -17 Q8 -23 0 -22.5 Q-8 -23 -11.5 -17 Z" fill="#180f09"/><circle cx="-4" cy="-14" r="1.4" fill="#111"/><circle cx="4" cy="-14" r="1.4" fill="#111"/><path d="M-3.5 -7.5 Q0 -5.5 3.5 -7.5" stroke="#6b3a22" stroke-width="1.3" fill="none"/></g>
+    <g id="gkArmL" transform="translate(-19 -44) rotate(38.7)"><path d="M0 0 L-5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"></path><g id="gkForearmL" transform="translate(-5 22) rotate(-64.0)"><path d="M0 0 L-3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"></path><path d="M-10 18 q-3 -10 4 -11 l10 0 q6 1 3 11 l-3 8 h-11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"></path></g></g>
+    <g id="gkArmR" transform="translate(19 -44) rotate(-38.7)"><path d="M0 0 L5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"></path><g id="gkForearmR" transform="translate(5 22) rotate(64.0)"><path d="M0 0 L3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"></path><path d="M10 18 q3 -10 -4 -11 l-10 0 q-6 1 -3 11 l3 8 h11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"></path></g></g>
+    <g id="gkHead" transform="translate(0 -53) rotate(-1.0)"><rect x="-4.5" y="-5" width="9" height="7" fill="#b8774f"></rect><ellipse cx="0" cy="-15" rx="10.5" ry="12.5" fill="url(#skin)"></ellipse><path d="M-11.5 -17 Q-11 -30 0 -29.5 Q11 -30 11.5 -17 Q8 -23 0 -22.5 Q-8 -23 -11.5 -17 Z" fill="#180f09"></path><circle cx="-4" cy="-14" r="1.4" fill="#111"></circle><circle cx="4" cy="-14" r="1.4" fill="#111"></circle><path d="M-3.5 -7.5 Q0 -5.5 3.5 -7.5" stroke="#6b3a22" stroke-width="1.3" fill="none"></path></g>
   </g>
  </g>
 </g>
 
 <g id="turfParticles"></g>
 
-<ellipse id="bShadow" cx="800" cy="605" rx="25" ry="6.5" fill="url(#shadow)"/>
-<g id="ball" transform="translate(800 582)">
- <g id="ballSpin">
-  <circle r="21.5" fill="url(#ballG)" stroke="#475569" stroke-width=".8"/>
-  <path d="M0 -8.4 L7.9 -2.6 L4.9 6.7 L-4.9 6.7 L-7.9 -2.6 Z" fill="#141820"/>
-  <path d="M0 -21.5 L0 -8.4 M7.9 -2.6 L20 -7.4 M4.9 6.7 L12.8 17.4 M-4.9 6.7 L-12.8 17.4 M-7.9 -2.6 L-20 -7.4" stroke="#1e2430" stroke-width="1.8"/>
-  <path d="M-4.3 -21.5 L4.3 -21.5 L0 -15.8 Z M19.6 -10 L21.5 -1.3 L16.7 -4.4 Z M-19.6 -10 L-21.5 -1.3 L-16.7 -4.4 Z M9.6 19.3 L15.8 14.3 L11.8 13.2 Z M-9.6 19.3 L-15.8 14.3 L-11.8 13.2 Z" fill="#141820"/>
-  <ellipse cx="-6.2" cy="-8.1" rx="5.2" ry="3" transform="rotate(-30 -6.2 -8.1)" fill="#ffffff" opacity=".48"/>
+<ellipse id="bShadow" cx="800.0" cy="768.9" rx="37.5" ry="9.8" fill="url(#shadow)" style="opacity: 1;"></ellipse>
+<g id="ball" transform="translate(800.0 744.7) scale(1.500)">
+ <g id="ballSpin" transform="">
+  <circle r="21.5" fill="url(#ballG)" stroke="#475569" stroke-width=".8"></circle>
+  <path d="M0 -8.4 L7.9 -2.6 L4.9 6.7 L-4.9 6.7 L-7.9 -2.6 Z" fill="#141820"></path>
+  <path d="M0 -21.5 L0 -8.4 M7.9 -2.6 L20 -7.4 M4.9 6.7 L12.8 17.4 M-4.9 6.7 L-12.8 17.4 M-7.9 -2.6 L-20 -7.4" stroke="#1e2430" stroke-width="1.8"></path>
+  <path d="M-4.3 -21.5 L4.3 -21.5 L0 -15.8 Z M19.6 -10 L21.5 -1.3 L16.7 -4.4 Z M-19.6 -10 L-21.5 -1.3 L-16.7 -4.4 Z M9.6 19.3 L15.8 14.3 L11.8 13.2 Z M-9.6 19.3 L-15.8 14.3 L-11.8 13.2 Z" fill="#141820"></path>
+  <ellipse cx="-6.2" cy="-8.1" rx="5.2" ry="3" transform="rotate(-30 -6.2 -8.1)" fill="#ffffff" opacity=".48"></ellipse>
  </g>
 </g>
 
-<g id="kickerWrap" transform="translate(650 780) scale(1.42)">
- <ellipse id="kickerShadow" cx="0" cy="4" rx="42" ry="9" fill="url(#shadow)"/>
- <g id="kHip" transform="translate(0 -112)">
-  <g id="kThighL" transform="translate(-11 2)"><path d="M-9 0 L9 0 L8 47 L-8 47 Z" fill="url(#skin)"/><path d="M-11 -2 L11 -2 L10 24 L-10 24 Z" fill="url(#shortWhite)"/><path d="M-10.5 0 L-9.5 23" stroke="#1e4fc2" stroke-width="3"/><g id="kShinL" transform="translate(0 46)"><path d="M-7.5 0 L7.5 0 L6 52 L-6 52 Z" fill="#f8fafc"/><path d="M-7.2 4 h14.4" stroke="#1e4fc2" stroke-width="4.5"/><path d="M-7 11 h14" stroke="#ffd54a" stroke-width="1.8"/><g id="kFootL" transform="translate(0 51)"><path d="M-7 0 L7 0 Q10 11 7 15 L-13 15 Q-16 8 -7 0 Z" fill="#0b0d12"/><path d="M-13 11 L7 11" stroke="#ef4444" stroke-width="2.5"/><ellipse id="kSoleL" cx="-2" cy="8" rx="6.5" ry="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0"/></g></g></g>
-  <g id="kThighR" transform="translate(11 2)"><path d="M-9 0 L9 0 L8 47 L-8 47 Z" fill="url(#skin)"/><path d="M-11 -2 L11 -2 L10 24 L-10 24 Z" fill="url(#shortWhite)"/><path d="M10.5 0 L9.5 23" stroke="#1e4fc2" stroke-width="3"/><g id="kShinR" transform="translate(0 46)"><path d="M-7.5 0 L7.5 0 L6 52 L-6 52 Z" fill="#f8fafc"/><path d="M-7.2 4 h14.4" stroke="#1e4fc2" stroke-width="4.5"/><path d="M-7 11 h14" stroke="#ffd54a" stroke-width="1.8"/><g id="kFootR" transform="translate(0 51)"><path d="M-7 0 L7 0 Q16 8 13 15 L-7 15 Q-10 11 -7 0 Z" fill="#0b0d12"/><path d="M-7 11 L13 11" stroke="#ef4444" stroke-width="2.5"/><ellipse id="kSoleR" cx="2" cy="8" rx="6.5" ry="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0"/></g></g></g>
-  <path d="M-22 -8 L22 -8 L23 14 L0 18 L-23 14 Z" fill="url(#shortWhite)"/><path d="M-21 -7 Q0 -2 21 -7" stroke="#cbd5e1" stroke-width="2" fill="none"/>
-  <g id="kTorso">
-    <path d="M-27 -74 Q-30 -82 -14 -86 L14 -86 Q30 -82 27 -74 L23 -6 Q0 0 -23 -6 Z" fill="url(#kitBlue)"/>
-    <path d="M-24 -64 Q0 -56 24 -64" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" fill="none"/>
-    <path d="M-17 -82 L-16 -7 M17 -82 L16 -7" stroke="#0b1d52" stroke-opacity=".32" stroke-width="2.5"/>
-    <path d="M-10 -86 Q0 -79 10 -86" stroke="#ffffff" stroke-width="4" fill="none"/>
+<g id="kickerWrap" transform="translate(665.6 949.2) scale(1.640)">
+ <ellipse id="kickerShadow" cx="0" cy="4.0" rx="42.0" ry="9" fill="url(#shadow)" opacity="1.00"></ellipse>
+ <g id="kHip" transform="translate(0 -111.7) rotate(-1.5)">
+  <g id="kThighL" transform="translate(-11 2) rotate(-2.0) scale(1 1.000)"><path d="M-9 0 L9 0 L8 47 L-8 47 Z" fill="url(#skin)"></path><path d="M-11 -2 L11 -2 L10 24 L-10 24 Z" fill="url(#shortWhite)"></path><path d="M-10.5 0 L-9.5 23" stroke="#1e4fc2" stroke-width="3"></path><g id="kShinL" transform="translate(0 46) rotate(0.0) scale(1 1.000)"><path d="M-7.5 0 L7.5 0 L6 52 L-6 52 Z" fill="#f8fafc"></path><path d="M-7.2 4 h14.4" stroke="#1e4fc2" stroke-width="4.5"></path><path d="M-7 11 h14" stroke="#ffd54a" stroke-width="1.8"></path><g id="kFootL" transform="translate(0 51)"><path d="M-7 0 L7 0 Q10 11 7 15 L-13 15 Q-16 8 -7 0 Z" fill="#0b0d12"></path><path d="M-13 11 L7 11" stroke="#ef4444" stroke-width="2.5"></path><ellipse id="kSoleL" cx="-2" cy="8" rx="6.5" ry="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0.00"></ellipse></g></g></g>
+  <g id="kThighR" transform="translate(11 2) rotate(3.0) scale(1 0.970)"><path d="M-9 0 L9 0 L8 47 L-8 47 Z" fill="url(#skin)"></path><path d="M-11 -2 L11 -2 L10 24 L-10 24 Z" fill="url(#shortWhite)"></path><path d="M10.5 0 L9.5 23" stroke="#1e4fc2" stroke-width="3"></path><g id="kShinR" transform="translate(0 46) rotate(0.0) scale(1 0.980)"><path d="M-7.5 0 L7.5 0 L6 52 L-6 52 Z" fill="#f8fafc"></path><path d="M-7.2 4 h14.4" stroke="#1e4fc2" stroke-width="4.5"></path><path d="M-7 11 h14" stroke="#ffd54a" stroke-width="1.8"></path><g id="kFootR" transform="translate(0 51)"><path d="M-7 0 L7 0 Q16 8 13 15 L-7 15 Q-10 11 -7 0 Z" fill="#0b0d12"></path><path d="M-7 11 L13 11" stroke="#ef4444" stroke-width="2.5"></path><ellipse id="kSoleR" cx="2" cy="8" rx="6.5" ry="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0.00"></ellipse></g></g></g>
+  <path d="M-22 -8 L22 -8 L23 14 L0 18 L-23 14 Z" fill="url(#shortWhite)"></path><path d="M-21 -7 Q0 -2 21 -7" stroke="#cbd5e1" stroke-width="2" fill="none"></path>
+  <g id="kTorso" transform="rotate(1.2) skewX(-2.8) scale(1 0.975)">
+    <path d="M-27 -74 Q-30 -82 -14 -86 L14 -86 Q30 -82 27 -74 L23 -6 Q0 0 -23 -6 Z" fill="url(#kitBlue)"></path>
+    <path d="M-24 -64 Q0 -56 24 -64" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" fill="none"></path>
+    <path d="M-17 -82 L-16 -7 M17 -82 L16 -7" stroke="#0b1d52" stroke-opacity=".32" stroke-width="2.5"></path>
+    <path d="M-10 -86 Q0 -79 10 -86" stroke="#ffffff" stroke-width="4" fill="none"></path>
     <text x="0" y="-58" font-size="11.5" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="Arial" letter-spacing="2.5">ALI</text>
     <text x="0" y="-22" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="Arial" stroke="#0d2363" stroke-width="1">10</text>
-    <g id="kArmL" transform="translate(-25 -74)"><path d="M0 0 L-7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"/><g id="kForearmL" transform="translate(-7 32)"><path d="M0 0 L-2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"/><ellipse cx="-2" cy="34" rx="4.5" ry="6" fill="#cf8d63"/></g></g>
-    <g id="kArmR" transform="translate(25 -74)"><path d="M0 0 L7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"/><g id="kForearmR" transform="translate(7 32)"><path d="M0 0 L2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"/><ellipse cx="2" cy="34" rx="4.5" ry="6" fill="#cf8d63"/></g></g>
-    <g id="kHead" transform="translate(0 -88)"><rect x="-6.5" y="-6" width="13" height="9" fill="#b8774f"/><ellipse cx="0" cy="-19" rx="14.5" ry="17" fill="url(#skin)"/><ellipse cx="-14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"/><ellipse cx="14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"/><path d="M-15 -18 Q-17 -39 0 -39 Q17 -39 15 -18 Q14 -9 8 -6 Q0 -11 -8 -6 Q-14 -9 -15 -18 Z" fill="#180f09"/></g>
+    <g id="kArmL" transform="translate(-25 -74) rotate(9.9) scale(1 0.980)"><path d="M0 0 L-7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"></path><g id="kForearmL" transform="translate(-7 32) rotate(-15.0)"><path d="M0 0 L-2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"></path><ellipse cx="-2" cy="34" rx="4.5" ry="6" fill="#cf8d63"></ellipse></g></g>
+    <g id="kArmR" transform="translate(25 -74) rotate(-9.9) scale(1 0.980)"><path d="M0 0 L7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"></path><g id="kForearmR" transform="translate(7 32) rotate(15.0)"><path d="M0 0 L2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"></path><ellipse cx="2" cy="34" rx="4.5" ry="6" fill="#cf8d63"></ellipse></g></g>
+    <g id="kHead" transform="translate(0 -88.6) rotate(-3.1)"><rect x="-6.5" y="-6" width="13" height="9" fill="#b8774f"></rect><ellipse cx="0" cy="-19" rx="14.5" ry="17" fill="url(#skin)"></ellipse><ellipse cx="-14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"></ellipse><ellipse cx="14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"></ellipse><path d="M-15 -18 Q-17 -39 0 -39 Q17 -39 15 -18 Q14 -9 8 -6 Q0 -11 -8 -6 Q-14 -9 -15 -18 Z" fill="#180f09"></path></g>
   </g>
  </g>
 </g>
@@ -553,18 +584,16 @@ button,select{font-family:inherit;cursor:pointer}
 <g id="weatherLayer" pointer-events="none"></g>
 <g id="trail" filter="url(#glow)"></g><g id="trailCore"></g>
 <g id="confetti"></g>
-<rect width="1600" height="900" fill="url(#vign)" pointer-events="none"/>
+<rect width="1600" height="900" fill="url(#vign)" pointer-events="none"></rect>
 </svg>
 
-<!-- ستون دایره‌های بازیکن اصلی (همیشه سمت راست مانیتور) -->
-<div class="shot-col me-col" id="meShotCol">
-  <div class="sc-head" id="meColName">شما</div>
+<div class="shot-col me-col" id="meShotCol" style="display: flex;">
+  <div class="sc-head" id="meColName">یسبیس</div>
   <div class="sc-score" id="meColScore">۰</div>
-  <div class="sc-dots" id="meShotDots"></div>
+  <div class="sc-dots" id="meShotDots"><div class="shot-dot current"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
 </div>
 
-<!-- ستون دایره‌های رقیب (در حالت دو نفره، سمت چپ مانیتور) -->
-<div class="shot-col opp-col" id="oppShotCol">
+<div class="shot-col opp-col" id="oppShotCol" style="display: none;">
   <div class="sc-head" id="oppColName">رقیب</div>
   <div class="sc-score" id="oppColScore">۰</div>
   <div class="sc-dots" id="oppShotDots"></div>
@@ -575,31 +604,17 @@ button,select{font-family:inherit;cursor:pointer}
 </div>
 
 <div id="quiz">
-  <div id="qtext"></div>
-  <div id="opts"></div>
-  <div id="explain"></div>
-  <button id="next" onclick="nextStep()">سوال بعدی ←</button>
+  <div id="qtext">هرگاه به آخر کلمه‌ای «ون» یا «ین» اضافه شود، آن کلمه چگونه معنا می‌شود؟</div>
+  <div id="opts"><button class="opt">به صورت مفرد مؤنث معنا می‌شود.</button><button class="opt">به صورت فعل ماضی معنا می‌شود.</button><button class="opt">به صورت جمع معنا می‌شود (مانند: مُحْسِن ← مُحْسِنِينَ : نیکوکاران).</button><button class="opt">به صورت صفت تفضیلی معنا می‌شود.</button></div>
+  <div id="explain" style="display: none;"></div>
+  <button id="next" onclick="nextStep()" style="display: none;">سوال بعدی ←</button>
+</div>
 </div>
 </div>
 
-<div id="ed"><div class="box">
-  <h2 style="color:var(--gold)">ویرایش بانک سوالات</h2>
-  <p class="hint">عنوان بانک، زبان، متن سوال، گزینه‌ها، توضیح و برچسب‌ها را ویرایش کنید. تغییرات در همین مرورگر ذخیره می‌شود.</p>
-  <div class="bank-head">
-    <input type="text" id="edBankTitle" placeholder="عنوان بانک سوالات">
-    <input type="text" id="edBankLang" placeholder="کد زبان (مثلاً qr یا fa)">
-  </div>
-  <div id="edList"></div>
-  <div class="tools">
-    <button class="btn" onclick="addQ()">➕ سوال جدید</button>
-    <button class="btn" style="background:var(--gold);color:var(--ink)" onclick="saveEd()">💾 ذخیره و شروع</button>
-    <button class="btn" onclick="exportQ()">⬇️ خروجی JSON</button>
-    <label class="btn">⬆️ ورود JSON<input type="file" accept=".json" hidden onchange="importQ(this)"></label>
-    <button class="btn" onclick="resetQ()">↺ بانک پیش‌فرض</button>
-    <button class="btn" onclick="closeEd()">بستن</button>
-  </div>
-</div></div>
 
+
+<script id="embeddedBankData" type="application/json">{"schemaVersion":1,"title":"آزمون قرآن — درس ۴ - جلسه ۱","language":"qr","questions":[{"id":"qr7-401-01","question":"معادل فارسی دقیق دو واژه قرآنی «أَ، هَلْ» و «أَنتُم» به ترتیب کدام است؟","options":["آیا - شما","شما - آیا","تو - این","گفتند - قطعاً"],"correctIndex":0,"explanation":"«أَ، هَلْ» به معنای «آیا» و «أَنتُم» به معنای «شما» است.","topic":"ترجمه واژگان","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"واژگان قرآنی","image":""},{"id":"qr7-401-02","question":"ترجمه صحیح واژه «جاهِل» کدام گزینه است؟","options":["نادان، بی‌خرد","نیکوکار","بسیار آمرزنده","راستگو"],"correctIndex":0,"explanation":"واژه «جاهِل» به معنای «نادان، بی‌خرد» است.","topic":"ترجمه واژگان","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"واژگان قرآنی","image":""},{"id":"qr7-401-03","question":"معادل فارسی دقیق دو واژه «أَنتَ» و «هٰذا» به ترتیب کدام است؟","options":["تو - این","این - تو","شما - آن","من - این"],"correctIndex":0,"explanation":"«أَنتَ» به معنای «تو» و «هٰذا» به معنای «این» است.","topic":"ترجمه واژگان","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"واژگان قرآنی","image":""},{"id":"qr7-401-04","question":"ترجمه صحیح دو واژه «مُحْسِن» و «غَفُور» به ترتیب کدام است؟","options":["نیکوکار - بسیار آمرزنده","بسیار آمرزنده - نیکوکار","نادان، بی‌خرد - نیکوکار","بخشنده - مهربان"],"correctIndex":0,"explanation":"«مُحْسِن» به معنای «نیکوکار» و «غَفُور» به معنای «بسیار آمرزنده» است.","topic":"ترجمه واژگان","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"واژگان قرآنی","image":""},{"id":"qr7-401-05","question":"معادل فارسی دقیق دو واژه «قالُوا» و «لَـ» به ترتیب کدام است؟","options":["گفتند - قطعاً","گفت - برای","گفتند - از","می‌گویند - قطعاً"],"correctIndex":0,"explanation":"«قالُوا» به معنای «گفتند» و «لَـ» به معنای «قطعاً» است.","topic":"ترجمه واژگان","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"واژگان قرآنی","image":""},{"id":"qr7-401-06","question":"در جمله‌هایی که «إِنَّ» به کار می‌رود، حرف «لَـ» چه نقشی دارد و چگونه ترجمه می‌شود؟","options":["برای تأکید بیشتر می‌آید، اما نیازی به ترجمه آن نیست (مانند: أَإِنَّكَ لَأَنتَ يُوسُفُ).","به معنای «نه» ترجمه می‌شود و جمله را منفی می‌کند.","به معنای «برای» ترجمه می‌شود.","به معنای «شاید» ترجمه می‌شود."],"correctIndex":0,"explanation":"در جمله‌هایی که «إِنَّ» به کار می‌رود، معمولاً حرف «لَـ» نیز برای تأکید بیشتر می‌آید؛ اما نیازی به ترجمه آن نیست.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-07","question":"واژه «أَبَانَا» در ترکیب «قالُوا يَا أَبَانَا» از چه اجزایی تشکیل شده و به چه معناست؟","options":["أَبَا + نَا : پدر ما","أَب + كُمْ : پدر شما","أَبِي + نَا : پدران ما","أَخَا + نَا : برادر ما"],"correctIndex":0,"explanation":"کلمه «أَب» یعنی پدر، به صورت‌های «أَبُو، أَبَا، أَبِي» نیز به کار می‌رود و «أَبَانَا = أَبَا + نَا : پدر ما» است.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-08","question":"هرگاه به آخر کلمه‌ای «ون» یا «ین» اضافه شود، آن کلمه چگونه معنا می‌شود؟","options":["به صورت جمع معنا می‌شود (مانند: مُحْسِن ← مُحْسِنِينَ : نیکوکاران).","به صورت مفرد مؤنث معنا می‌شود.","به صورت فعل ماضی معنا می‌شود.","به صورت صفت تفضیلی معنا می‌شود."],"correctIndex":0,"explanation":"هرگاه به آخر کلمه‌ای «ون» یا «ین» اضافه شود، آن کلمه به صورت جمع معنا می‌شود.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-09","question":"معادل فارسی صحیح دو واژه «مُحْسِنِينَ» و «مُؤْمِنِينَ» به ترتیب کدام است؟","options":["نیکوکاران - مؤمنان","راستگویان - دانایان","مسلمانان - مهاجران","ظالمان - کافران"],"correctIndex":0,"explanation":"«مُحْسِنِينَ» به معنای «نیکوکاران» و «مُؤْمِنِينَ» به معنای «مؤمنان» است.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-10","question":"ترجمه دقیق سه واژه «مُسْلِمُونَ»، «مُهَاجِرُونَ» و «ظَالِمُونَ» به ترتیب کدام است؟","options":["مسلمانان - هجرت کنندگان- ستمگران","آفرینندگان - راستگویان - کافران","مؤمنان - نیکوکاران - دانایان","مسلمانان - ستمگران- هجرت کنندگان"],"correctIndex":0,"explanation":"«مُسْلِمُونَ» (مسلمانان)، «مُهَاجِرُونَ» (مهاجران) و «ظَالِمُونَ» (ظالمان).","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-11","question":"معادل فارسی صحیح دو ترکیب «بِيُوسُفَ وَأَخِيهِ» و «وَهٰذا أَخِي» به ترتیب کدام است؟","options":["با یوسف و برادرش - و این برادر من است","و این برادر من است - به یوسف و برادرش","به یوسف و پدرش - و این پدر من است","با یوسف و برادرانش - و آن برادر من است"],"correctIndex":0,"explanation":"«بِيُوسُفَ وَأَخِيهِ» (به یوسف و برادرش) و «وَهٰذا أَخِي» (و این برادر من است).","topic":"ترجمه ترکیب‌ها","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"ترکیبات قرآنی","image":""},{"id":"qr7-401-12","question":"ترجمه دقیق دو ترکیب «أَإِنَّكَ لَأَنتَ يُوسُفُ» و «أَجْرَ الْمُحْسِنِينَ» به ترتیب کدام است؟","options":["آیا تو همان یوسف هستی؟ - پاداش نیکوکاران را","پاداش نیکوکاران را - آیا تو همان یوسف هستی؟","گفتند ای پدر ما - او بسیار آمرزنده و مهربان است","آیا شما یوسف هستید؟ - عمل نیکوکاران را"],"correctIndex":0,"explanation":"«أَإِنَّكَ لَأَنتَ يُوسُفُ» (آیا تو همان یوسف هستی؟) و «أَجْرَ الْمُحْسِنِينَ» (پاداش نیکوکاران را).","topic":"ترجمه ترکیب‌ها","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"ترکیبات قرآنی","image":""},{"id":"qr7-401-13","question":"ترجمه صحیح دو ترکیب «قالُوا يَا أَبَانَا» و «هُوَ الْغَفُورُ الرَّحِيمُ» به ترتیب کدام است؟","options":["گفتند ای پدر ما - او بسیار آمرزنده و مهربان است","گفت ای پدر من - او بخشنده و تواناست","گفتند ای برادر ما - او بسیار آمرزنده و داناست","گفتند ای پدر ما - او آمرزنده و حکیم است"],"correctIndex":0,"explanation":"«قالُوا يَا أَبَانَا» (گفتند ای پدر ما) و «هُوَ الْغَفُورُ الرَّحِيمُ» (او بسیار آمرزنده و مهربان است).","topic":"ترجمه ترکیب‌ها","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"ترکیبات قرآنی","image":""},{"id":"qr7-401-14","question":"در ترکیب‌های زیر، کدام گزینه به نادرستی معنا شده است؟","options":["بِيُوسُفَ وَأَخِيهِ: به یوسف و برادرش","وَهٰذا أَخِي: و این برادر من است","أَجْرَ الْمُحْسِنِينَ: پاداش نیکوکاران را","قالُوا يَا أَبَانَا: گفتند ای برادر ما"],"correctIndex":3,"explanation":"«قالُوا يَا أَبَانَا» به معنای «گفتند ای پدر ما» است.","topic":"ترجمه ترکیب‌ها","difficulty":"medium","subject":"درس ۴ - جلسه ۱","category":"ترکیبات قرآنی","image":""},{"id":"qr7-401-15","question":"ترجمه عبارت قرآنی زیر را کامل کنید:\n«قالَ هَلْ عَلِمْتُمْ ما فَعَلْتُمْ بِيُوسُفَ وَأَخِيهِ إِذْ أَنتُم جاهِلُونَ» ← «......: آیا دانستید چه کردید با ...... و ...... هنگامی که ...... ...... بودید؟!»","options":["گفت - یوسف - برادرش - شما نادان","گفتند - یوسف - پدرش - ما نادان","گفت - یوسف - برادرش - آنها بی‌خرد","گفت - یوسف - برادرانش - شما نادان"],"correctIndex":0,"explanation":"ترجمه دقیق جمله در کتاب درسی: «گفت: آیا دانستید چه کردید با یوسف و برادرش هنگامی که شما نادان بودید؟!».","topic":"ترجمه آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"عبارات قرآنی","image":""},{"id":"qr7-401-16","question":"ترجمه عبارت قرآنی زیر را کامل کنید:\n«قالُوا أَإِنَّكَ لَأَنتَ يُوسُفُ» ← «......: ...... ...... همان ...... هستی؟»","options":["گفتند - آیا تو - یوسف","گفت - آیا من - یوسف","گفتند - قطعاً تو - یوسف","گفتند - آیا شما - یوسف"],"correctIndex":0,"explanation":"ترجمه دقیق جمله در کتاب درسی: «گفتند: آیا تو همان یوسف هستی؟».","topic":"ترجمه آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"عبارات قرآنی","image":""},{"id":"qr7-401-17","question":"ترجمه عبارت قرآنی زیر را کامل کنید:\n«قالَ أَنَا يُوسُفُ وَهٰذا أَخِي» ← «گفت: ...... ...... هستم و ...... ...... من است.»","options":["من یوسف - این برادر","من یوسف - آن پدر","او یوسف - این برادر","من یوسف - این دوست"],"correctIndex":0,"explanation":"ترجمه دقیق جمله در کتاب درسی: «گفت: من یوسف هستم و این برادر من است.».","topic":"ترجمه آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"عبارات قرآنی","image":""},{"id":"qr7-401-18","question":"ترجمه عبارت قرآنی زیر را کامل کنید:\n«إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ» ← «...... هر کس ...... پیشه کند و ...... نماید، پس قطعاً خدا از بین نمی‌برد ...... ...... را.»","options":["قطعاً - تقوا - صبر - پاداش نیکوکاران","همانا - ایمان - شکر - عمل پرهیزکاران","قطعاً - تقوا - توکل - اجر صابران","اگر - تقوا - صبر - پاداش مؤمنان"],"correctIndex":0,"explanation":"ترجمه دقیق جمله: «قطعاً هر کس تقوا پیشه کند و صبر نماید، پس قطعاً خدا از بین نمی‌برد پاداش نیکوکاران را.».","topic":"ترجمه آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"عبارات قرآنی","image":""},{"id":"qr7-401-19","question":"با توجه به آیه «إِنَّهُ مَن يَتَّقِ وَيَصْبِرْ فَإِنَّ اللَّهَ لَا يُضِيعُ أَجْرَ الْمُحْسِنِينَ»، نیکوکاران (محسنین) چه ویژگی‌هایی دارند؟","options":["تقوا پیشه می‌کنند و در برابر سختی‌ها و مشکلات صبر و شکیبایی می‌ورزند.","تنها در هنگام آسایش خدا را یاد می‌کنند.","در برابر خطاهای دیگران انتقام‌جویی می‌کنند.","از انجام کارهای نیک دلسرد می‌شوند."],"correctIndex":0,"explanation":"در این آیه دو ویژگی اساسی محسنین یعنی تقوا («يَتَّقِ») و صبر و شکیبایی («يَصْبِرْ») بیان شده است.","topic":"مفاهیم آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"تدبر","image":""},{"id":"qr7-401-20","question":"کدام بیت با مضمون پاداش نیکوکاری در این درس هماهنگ است؟","options":["تو نیکی می‌کن و در دجله انداز / که ایزد در بیابانت دهد باز","با توکل زانوی اشتر ببند","ابر و باد و مه و خورشید و فلک در کارند","هر چه کنی به خود کنی"],"correctIndex":0,"explanation":"بیت «تو نیکی می‌کن و در دجله انداز / که ایزد در بیابانت دهد باز» بیانگر این حقیقت قرآنی است که خداوند پاداش نیکوکاران را ضایع نمی‌کند.","topic":"مفاهیم آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"تدبر","image":""},{"id":"qr7-401-22","question":"واژه «عَالِمِينَ» به چه معناست؟","options":["دانایان","راستگویان","نیکوکاران","آفرینندگان"],"correctIndex":0,"explanation":"«عَالِم» یعنی دانا و با افزودن «ین»، «عَالِمِينَ» به معنای «دانایان» است.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-23","question":"واژه «خَالِقُونَ» به چه معناست؟","options":["آفرینندگان","مهاجران","مسلمانان","ظالمان"],"correctIndex":0,"explanation":"«خَالِق» یعنی آفریننده و با افزودن «ون»، «خَالِقُونَ» به معنای «آفرینندگان» است.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-24","question":"دو واژه «كَافِرِينَ» و «كَافِرُونَ» هر دو به چه معنا هستند؟","options":["کافران","مؤمنان","راستگویان","نیکوکاران"],"correctIndex":0,"explanation":"هر دو نشانه جمع «ین» و «ون» کلمه را جمع می‌بندند و «كَافِرِينَ» و «كَافِرُونَ» به معنای «کافران» هستند.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-25","question":"واژه «صَادِقِينَ» به چه معناست؟","options":["راستگویان","نیکوکاران","دانایان","مهاجران"],"correctIndex":0,"explanation":"«صَادِق» یعنی راستگو و «صَادِقِينَ» به معنای «راستگویان» است.","topic":"نکات ترجمه","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"نکات قرآنی","image":""},{"id":"qr7-401-26","question":"در ترکیب «إِذْ أَنتُم جاهِلُونَ»، واژه «إِذْ» به چه معناست؟","options":["هنگامی که، وقتی که","آیا","قطعاً","پس"],"correctIndex":0,"explanation":"«إِذْ» به معنای «هنگامی که، وقتی که» است.","topic":"ترجمه آیات","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"عبارات قرآنی","image":""},{"id":"qr7-401-27","question":"کدام واژه قرآنی به معنای «بسیار آمرزنده» است؟","options":["غَفُور","مُحْسِن","جاهِل","أَنتَ"],"correctIndex":0,"explanation":"واژه «غَفُور» به معنای «بسیار آمرزنده» است.","topic":"ترجمه واژگان","difficulty":"easy","subject":"درس ۴ - جلسه ۱","category":"واژگان قرآنی","image":""}]}</script>
 <script>
 /* ======= آدرس وب‌اپ سرور (اختیاری - برای اتصال آنلاین بین دو دستگاه) ======= */
 const SERVER_URL = "https://script.google.com/macros/s/AKfycbzGVozZWlkGoQAOglWuv0s5w03KntJnwSBHoXL5m6SOFrX8OamYsNJJLqFwpPqbELnh/exec";
@@ -608,9 +623,25 @@ const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
 const set = (id, v) => $(id).setAttribute("transform", v);
 function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;"); }
 
+/* ======= تنظیم خودکار کادر استادیوم در حالت عمودی و افقی گوشی ======= */
+function updateViewportAspect(){
+  const svg = $("arenaSvg");
+  if(!svg) return;
+  const isPortraitMobile = window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
+  if(isPortraitMobile){
+    // در حالت عمودی کادر نزدیک‌تر و متمرکز بر دروازه، توپ و بازیکن تنظیم می‌شود
+    svg.setAttribute("viewBox", "220 40 1160 850");
+  } else {
+    svg.setAttribute("viewBox", "0 0 1600 900");
+  }
+}
+window.addEventListener("resize", updateViewportAspect);
+window.addEventListener("orientationchange", updateViewportAspect);
+updateViewportAspect();
+
 /* ======= ورود و اتاق انتظار زنده ======= */
-let gameMode = "solo"; // "solo" | "duel" | "speed"
-let matchmakingType = "code"; // "code" | "auto"
+let gameMode = "solo";
+let matchmakingType = "code";
 const MY_CLIENT_ID = "p_" + Math.random().toString(36).slice(2, 10);
 let myRole = 0;
 let activeRoomId = "";
@@ -620,6 +651,7 @@ let pollTimer = null;
 let lobbyRefreshTimer = null;
 let serverSyncTimer = null;
 let waitingEntries = [];
+let resultSavedForMatch = false;
 
 let meProfile = { id: MY_CLIENT_ID, fullName: "", grade: "", section: "" };
 let oppProfile = { id: "", fullName: "", grade: "", section: "" };
@@ -690,7 +722,6 @@ function validateLogin(){
   $("startGameBtn").disabled = !(fullName && grade && section && codeOk);
 }
 
-/* کلیک روی فرد منتظر: کدش در کادر کد اتاق پر می‌شود */
 function selectWaitingPlayer(code){
   if(matchmakingType !== "code") setMatchmakingType("code");
   $("inpRoom").value = String(code);
@@ -911,6 +942,7 @@ function getRoomStatus(roomKey){
 function startMatchmaking(customCode){
   clearInterval(pollTimer);
   if(syncChannel){ syncChannel.close(); syncChannel = null; }
+  // سوالات با گزینه‌های رندوم آماده می‌شوند تا بین هر دو بازیکن یکسان باشند
   const candidateQuestions = pickRandomQuestions(bank.questions, QUESTIONS_PER_ROUND);
 
   if(SERVER_URL){
@@ -1183,7 +1215,7 @@ function buildWeatherParticles(mode){
   })(s);
 }
 
-/* ======= بانک سوالات ======= */
+/* ======= بانک سوالات و بارگذاری نسخه منتشرشده ======= */
 const DEFAULT_BANK={
   schemaVersion:1, title:"بانک سؤالات آزمون", language:"fa",
   questions:[
@@ -1224,14 +1256,44 @@ function normalizeBank(raw){
   const list=Array.isArray(raw.questions)&&raw.questions.length?raw.questions:DEFAULT_BANK.questions;
   return {schemaVersion:1,title:typeof raw.title==="string"&&raw.title.trim()?raw.title:DEFAULT_BANK.title,language:typeof raw.language==="string"&&raw.language.trim()?raw.language:DEFAULT_BANK.language,questions:list.map(normalizeQuestion)};
 }
+
+/* تصادفی‌سازی جایگاه گزینه صحیح برای هر سؤال */
+function shuffleQuestionOptions(q){
+  const pairs = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
+  for(let i = pairs.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
+  }
+  const newCorrectIndex = pairs.findIndex(p => p.isCorrect);
+  return {
+    ...q,
+    options: pairs.map(p => p.text),
+    correctIndex: newCorrectIndex >= 0 ? newCorrectIndex : 0
+  };
+}
+
 function pickRandomQuestions(list,count=QUESTIONS_PER_ROUND){
   const copy=list.slice();
   for(let i=copy.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [copy[i],copy[j]]=[copy[j],copy[i]]; }
-  return copy.slice(0,Math.min(count,copy.length));
+  return copy.slice(0,Math.min(count,copy.length)).map(shuffleQuestionOptions);
+}
+
+/* اولویت بارگذاری: اگر فایل نسخه منتشرشده دارای بانک اختصاصی بود، آن را بخواند؛ وگرنه از localStorage */
+function loadInitialBank(){
+  try{
+    const embEl = $("embeddedBankData");
+    if(embEl && embEl.textContent.trim() && embEl.textContent.trim() !== "null"){
+      const parsed = JSON.parse(embEl.textContent);
+      if(parsed && Array.isArray(parsed.questions) && parsed.questions.length){
+        return normalizeBank(parsed);
+      }
+    }
+  }catch(e){}
+  return normalizeBank(JSON.parse(localStorage.getItem(KEY)||"null"));
 }
 
 /* ======= منطق مسابقه ======= */
-let bank = normalizeBank(JSON.parse(localStorage.getItem(KEY)||"null"));
+let bank = loadInitialBank();
 let baseQuestions = [];
 let myIdx = 0;
 let myGoals = 0, oppGoals = 0;
@@ -1248,6 +1310,7 @@ function applyBankTitle(){
   document.title = bank.title;
   $("mainTitle").textContent = `⚽ ${bank.title}`;
 }
+applyBankTitle();
 
 function clearQuestionTimer(){
   clearInterval(qTimerInterval);
@@ -1255,7 +1318,7 @@ function clearQuestionTimer(){
 }
 
 function startMatch(sharedQuestions){
-   resultSavedForMatch = false;
+  resultSavedForMatch = false;
   clearTimeout(autoTimer);
   clearQuestionTimer();
   busy = false;
@@ -1300,7 +1363,8 @@ function saveMatchResultToSheet(outcomeText){
 
 function ensureSuddenDeathQuestion(){
   suddenDeathRound++;
-  const extraQ = bank.questions[(baseQuestions.length + suddenDeathRound - 1) % bank.questions.length];
+  const rawExtra = bank.questions[(baseQuestions.length + suddenDeathRound - 1) % bank.questions.length];
+  const extraQ = shuffleQuestionOptions(rawExtra);
   baseQuestions.push(extraQ);
   myResults.push(null);
   oppResults.push(null);
@@ -1493,7 +1557,7 @@ function renderCurrentState(){
     $("tagLeft").classList.add("active-turn");
   }
 
-  $("qtext").innerHTML = it.question + (it.image ? `<br><img src="${esc(it.image)}" alt="" style="max-height:140px;margin-top:8px;border-radius:10px">` : "");
+  $("qtext").innerHTML = it.question + (it.image ? `<br><img src="${esc(it.image)}" alt="">` : "");
   $("opts").innerHTML = "";
   it.options.forEach((t, i) => {
     const b = document.createElement("button");
@@ -1549,16 +1613,16 @@ function renderEndScreen(){
         <div class="duel-compare">
           <div class="duel-box ${meWin ? "winner" : ""}">
             ${meWin ? `<div class="winner-badge">★ برنده</div>` : ""}
-            <div style="font-weight:900;color:var(--gold);font-size:1.05rem">${esc(p1)} (شما)</div>
-            <div style="font-size:.82rem;color:#cbd5e1;margin-top:2px">پایه ${esc(meProfile.grade)} • شعبه ${esc(meProfile.section)}</div>
-            <div class="duel-score-num">${fa(myGoals)} <span style="font-size:.95rem;color:#cbd5e1">گل</span></div>
+            <div style="font-weight:900;color:var(--gold);font-size:.95rem">${esc(p1)} (شما)</div>
+            <div style="font-size:.76rem;color:#cbd5e1;margin-top:2px">پایه ${esc(meProfile.grade)} • شعبه ${esc(meProfile.section)}</div>
+            <div class="duel-score-num">${fa(myGoals)} <span style="font-size:.85rem;color:#cbd5e1">گل</span></div>
             ${renderEndDotsHtml(myResults)}
           </div>
           <div class="duel-box ${oppWin ? "winner" : ""}">
             ${oppWin ? `<div class="winner-badge">★ برنده</div>` : ""}
-            <div style="font-weight:900;color:var(--gold);font-size:1.05rem">${esc(p2)} (رقیب)</div>
-            <div style="font-size:.82rem;color:#cbd5e1;margin-top:2px">پایه ${esc(oppProfile.grade)} • شعبه ${esc(oppProfile.section)}</div>
-            <div class="duel-score-num">${fa(oppGoals)} <span style="font-size:.95rem;color:#cbd5e1">گل</span></div>
+            <div style="font-weight:900;color:var(--gold);font-size:.95rem">${esc(p2)} (رقیب)</div>
+            <div style="font-size:.76rem;color:#cbd5e1;margin-top:2px">پایه ${esc(oppProfile.grade)} • شعبه ${esc(oppProfile.section)}</div>
+            <div class="duel-score-num">${fa(oppGoals)} <span style="font-size:.85rem;color:#cbd5e1">گل</span></div>
             ${renderEndDotsHtml(oppResults)}
           </div>
         </div>
@@ -1577,9 +1641,9 @@ function renderEndScreen(){
         <div class="end-trophy">🏆</div>
         <h2>پایان بازی!</h2>
         <p class="end-sub">${who}</p>
-        <div class="duel-box winner" style="max-width:420px;margin:0 auto 14px">
+        <div class="duel-box winner" style="max-width:400px;margin:0 auto 10px">
           <div class="winner-badge">درصد موفقیت: ${fa(pct)}٪</div>
-          <div class="duel-score-num">${fa(myGoals)} <span style="font-size:1rem;color:#cbd5e1">گل از ${fa(baseQuestions.length)} پنالتی</span></div>
+          <div class="duel-score-num">${fa(myGoals)} <span style="font-size:.9rem;color:#cbd5e1">گل از ${fa(baseQuestions.length)} پنالتی</span></div>
           ${renderEndDotsHtml(myResults)}
         </div>
         <div class="end-actions">
@@ -2099,7 +2163,7 @@ function toggleSnd(){ const p=$("snd"); p.style.display=p.style.display==="block
 document.addEventListener("pointerdown",()=>{ if(!document.body.classList.contains("locked")) initAudio(); });
 applySnd();
 
-/* ======= ویرایشگر بانک سوالات ======= */
+/* ======= ویرایشگر و انتشار نسخه مستقل بانک سوالات ======= */
 let draftBank=null;
 function openEd(){ draftBank=structuredClone(bank); $("edBankTitle").value=draftBank.title; $("edBankLang").value=draftBank.language; drawEd(); $("ed").style.display="flex"; }
 function closeEd(){ $("ed").style.display="none"; }
@@ -2121,16 +2185,67 @@ function drawEd(){
   </div>`).join("");
 }
 function addQ(){ const n=draftBank.questions.length+1; draftBank.questions.push({id:`q-${String(n).padStart(2,"0")}`,question:"",options:["","","",""],correctIndex:0,explanation:"",topic:"",difficulty:"",subject:"",category:"",image:""}); drawEd(); }
-function saveEd(){
+
+function syncDraftToBank(){
   draftBank.title=$("edBankTitle").value.trim()||DEFAULT_BANK.title;
   draftBank.language=$("edBankLang").value.trim()||DEFAULT_BANK.language;
   draftBank.questions=draftBank.questions.filter(x=>x.question.trim());
-  if(!draftBank.questions.length) return alert("حداقل یک سوال لازم است");
+  if(!draftBank.questions.length){ alert("حداقل یک سوال لازم است"); return false; }
   bank=normalizeBank(draftBank);
   localStorage.setItem(KEY,JSON.stringify(bank));
+  applyBankTitle();
+  return true;
+}
+
+function saveEd(){
+  if(!syncDraftToBank()) return;
   closeEd();
   if(!document.body.classList.contains("locked")) startMatch();
 }
+
+/* تولید فایل کامل index.html مستقل با بانک سوالات جدید برای انتشار روی گیت‌هاب یا هاست */
+function publishStandaloneHTML(){
+  if(!syncDraftToBank()) return;
+  const docClone = document.documentElement.cloneNode(true);
+
+  const cloneBody = docClone.querySelector("body");
+  if(cloneBody) cloneBody.className = "locked";
+
+  const cloneLogin = docClone.querySelector("#loginOverlay");
+  if(cloneLogin) cloneLogin.style.display = "flex";
+
+  // حذف دکمه ویرایش سوالات و پنجره ویرایشگر در نسخه دانش‌آموز
+  const edBtn = docClone.querySelector('button[onclick="openEd()"]');
+  if(edBtn) edBtn.remove();
+
+  const cloneEd = docClone.querySelector("#ed");
+  if(cloneEd) cloneEd.remove();
+
+  // پاک‌سازی المان‌های رندر‌شده در زمان اجرا برای کم‌حجم ماندن فایل
+  ["#crowdUpper", "#crowdLower", "#stripes", "#lines", "#foregroundGrass"].forEach(sel => {
+    const el = docClone.querySelector(sel);
+    if(el) el.innerHTML = "";
+  });
+
+  const cloneTitle = docClone.querySelector("title");
+  if(cloneTitle) cloneTitle.textContent = bank.title;
+
+  const cloneMainTitle = docClone.querySelector("#mainTitle");
+  if(cloneMainTitle) cloneMainTitle.textContent = `⚽ ${bank.title}`;
+
+  const embScript = docClone.querySelector("#embeddedBankData");
+  if(embScript){
+    embScript.textContent = JSON.stringify(bank).replace(/<\/script/gi, "<\\/script");
+  }
+
+  const finalHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
+  const blob = new Blob([finalHtml], { type: "text/html;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "index.html";
+  a.click();
+}
+
 function resetQ(){ draftBank=structuredClone(DEFAULT_BANK); $("edBankTitle").value=draftBank.title; $("edBankLang").value=draftBank.language; drawEd(); }
 function exportQ(){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(normalizeBank(draftBank),null,2)],{type:"application/json"})); a.download="questions-bank.json"; a.click(); }
 function importQ(inp){ const f=inp.files[0]; if(!f) return; f.text().then(t=>{ try{ draftBank=normalizeBank(JSON.parse(t)); $("edBankTitle").value=draftBank.title; $("edBankLang").value=draftBank.language; drawEd(); }catch(e){ alert("فایل JSON نامعتبر است"); } }); }
@@ -2138,5 +2253,5 @@ function importQ(inp){ const f=inp.files[0]; if(!f) return; f.text().then(t=>{ t
 window.addEventListener("beforeunload", removeMyLobbyPresence);
 resetScene();
 </script>
-</body>
-</html>
+
+</body></html>
