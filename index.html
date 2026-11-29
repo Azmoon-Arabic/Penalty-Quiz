@@ -225,40 +225,6 @@ button,select{font-family:inherit;cursor:pointer}
 #snd label{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:5px 0;font-size:.85rem}
 #snd input[type=range]{direction:ltr;accent-color:var(--gold);width:110px}
 
-/* بهینه‌سازی اختصاصی گوشی عمودی */
-@media (max-width: 768px) and (orientation: portrait) {
-  #appShell{padding:5px 8px;gap:5px}
-  header{justify-content:center;gap:4px}
-  h1{width:100%;text-align:center;font-size:1rem}
-  .score{justify-content:center;gap:4px}
-  .pill{padding:3px 7px;font-size:.7rem}
-  .btn{padding:4px 7px;font-size:.7rem}
-  #stage{flex:1 1 46%;min-height:190px;border-radius:14px}
-  #quiz{flex:0 1 auto;padding:2px 0}
-  #qtext{font-size:.94rem;margin-bottom:6px}
-  #qtext img{max-height:58px}
-  #opts{grid-template-columns:1fr 1fr;gap:6px}
-  .opt{padding:8px 6px;font-size:.82rem;min-height:42px;border-radius:10px}
-  .shot-col{bottom:6px;padding:4px 5px;gap:3px;border-radius:10px}
-  .shot-col.me-col{right:6px}
-  .shot-col.opp-col{left:6px}
-  .sc-head{font-size:.62rem;max-width:52px}
-  .sc-score{font-size:.65rem;padding:0 5px}
-  .sc-dots{gap:3px}
-  .shot-dot,.me-col .shot-dot{width:12px;height:12px;border-width:1.5px}
-  .player-tag{top:6px;padding:3px 7px;max-width:135px;border-radius:9px}
-  .player-tag.right{right:6px}
-  .player-tag.left{left:6px}
-  .player-tag .pt-name{font-size:.72rem}
-  .player-tag .pt-sub{font-size:.6rem}
-  #turnBar{top:42px;font-size:.7rem;padding:3px 10px}
-  .duel-compare{gap:6px}
-  .duel-box{padding:8px 6px}
-  .duel-score-num{font-size:1.25rem}
-  .meta-grid{grid-template-columns:1fr 1fr}
-  .bank-head{grid-template-columns:1fr}
-}
-
 /* بهینه‌سازی اختصاصی گوشی افقی: دو سوم راست استادیوم، یک سوم چپ سؤالات */
 @media (max-width: 960px) and (max-height: 560px) and (orientation: landscape) {
   #appShell{padding:4px 8px;gap:4px}
@@ -414,13 +380,13 @@ button,select{font-family:inherit;cursor:pointer}
     <div class="pill">سوال <b id="qn">۱</b>/<b id="qt">۱۰</b></div>
     <div class="pill">گل شما <b id="goals">۰</b></div>
     <button class="btn" onclick="openLoginModal()">👤 تغییر بازیکن</button>
-    <button class="btn" onclick="toggleEnv()">🌤️ آب‌وهوا</button>
-    <button class="btn" id="sndBtn" onclick="toggleSnd()">🔇 صدا</button>
+    <button class="btn" id="envBtn" onclick="toggleEnv(event)">🌤️ آب‌وهوا</button>
+    <button class="btn" id="sndBtn" onclick="toggleSnd(event)">🔊 صدا</button>
     
   </div>
 </header>
 
-<div id="envPanel">
+<div id="envPanel" onclick="event.stopPropagation()" style="display: none;">
   <h3>تنظیمات چمن و آب‌وهوا</h3>
   <label>
     زمان روز:
@@ -431,7 +397,7 @@ button,select{font-family:inherit;cursor:pointer}
   </label>
   <label>
     وضعیت آب‌وهوا:
-    <select id="selWeather" onchange="applyEnvironment()">
+    <select id="selWeather" onchange="onWeatherChange()">
       <option value="clear">🌤️ صاف / آفتابی</option>
       <option value="rain">🌧️ بارانی</option>
       <option value="snow">❄️ برفی</option>
@@ -448,7 +414,7 @@ button,select{font-family:inherit;cursor:pointer}
   </label>
 </div>
 
-<div id="snd">
+<div id="snd" onclick="event.stopPropagation()" style="display: none;">
  <label>🔇 بی‌صدا <input type="checkbox" id="mute" onchange="sfxSet()"></label>
  <label>کل صدا <input type="range" id="v_master" min="0" max="1" step=".05" oninput="sfxSet()"></label>
  <label>شوت <input type="range" id="v_kick" min="0" max="1" step=".05" oninput="sfxSet()"></label>
@@ -461,7 +427,7 @@ button,select{font-family:inherit;cursor:pointer}
 <div id="mainGrid">
 <div id="stage">
 <div class="player-tag right" id="tagRight" style="display: flex;">
-  <div class="pt-name" id="tagRightName">یسبیس</div>
+  <div class="pt-name" id="tagRightName">سشیبسیب</div>
   <div class="pt-sub" id="tagRightMeta">شما • پایه هفتم • شعبه ۱</div>
 </div>
 <div class="player-tag left" id="tagLeft" style="display: none;">
@@ -473,10 +439,10 @@ button,select{font-family:inherit;cursor:pointer}
 <svg id="arenaSvg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
 <defs>
   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-    <stop id="skyStop0" offset="0" stop-color="#02050e"></stop><stop id="skyStop1" offset=".45" stop-color="#071329"></stop><stop id="skyStop2" offset=".85" stop-color="#0e2447"></stop><stop id="skyStop3" offset="1" stop-color="#173866"></stop>
+    <stop id="skyStop0" offset="0" stop-color="#091326"></stop><stop id="skyStop1" offset=".45" stop-color="#162947"></stop><stop id="skyStop2" offset=".85" stop-color="#26436e"></stop><stop id="skyStop3" offset="1" stop-color="#3b5f94"></stop>
   </linearGradient>
   <radialGradient id="arenaHaze" cx=".5" cy=".34" r=".68">
-    <stop id="hazeStop0" offset="0" stop-color="#7cc0ff" stop-opacity=".24"></stop><stop id="hazeStop1" offset=".5" stop-color="#2563eb" stop-opacity=".08"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop>
+    <stop id="hazeStop0" offset="0" stop-color="#cbd5e1" stop-opacity=".26"></stop><stop id="hazeStop1" offset=".5" stop-color="#2563eb" stop-opacity=".08"></stop><stop offset="1" stop-color="#000" stop-opacity="0"></stop>
   </radialGradient>
   <radialGradient id="floodFlare" cx=".5" cy=".5" r=".5">
     <stop offset="0" stop-color="#ffffff" stop-opacity="1"></stop><stop offset=".2" stop-color="#e0f2fe" stop-opacity=".8"></stop><stop offset=".55" stop-color="#60a5fa" stop-opacity=".2"></stop><stop offset="1" stop-color="#60a5fa" stop-opacity="0"></stop>
@@ -486,9 +452,9 @@ button,select{font-family:inherit;cursor:pointer}
   <linearGradient id="tierUpper" x1="0" y1="0" x2="0" y2="1"><stop id="tuStop0" offset="0" stop-color="#09152b"></stop><stop id="tuStop1" offset=".6" stop-color="#102242"></stop><stop id="tuStop2" offset="1" stop-color="#060d1c"></stop></linearGradient>
   <linearGradient id="tierLower" x1="0" y1="0" x2="0" y2="1"><stop id="tlStop0" offset="0" stop-color="#0c1b36"></stop><stop id="tlStop1" offset=".7" stop-color="#14294f"></stop><stop id="tlStop2" offset="1" stop-color="#081224"></stop></linearGradient>
   <linearGradient id="roofMetal" x1="0" y1="0" x2="0" y2="1"><stop id="rmStop0" offset="0" stop-color="#040914"></stop><stop id="rmStop1" offset=".7" stop-color="#0d1b33"></stop><stop id="rmStop2" offset="1" stop-color="#1e3a63"></stop></linearGradient>
-  <linearGradient id="turfBase" x1="0" y1="0" x2="0" y2="1"><stop id="tbStop0" offset="0" stop-color="#1b5e24"></stop><stop id="tbStop1" offset=".35" stop-color="#22702c"></stop><stop id="tbStop2" offset="1" stop-color="#195721"></stop></linearGradient>
-  <radialGradient id="turfLight" cx=".5" cy=".54" r=".62"><stop id="tlLight0" offset="0" stop-color="#b7ffbe" stop-opacity=".14"></stop><stop offset=".6" stop-color="#4ade80" stop-opacity=".04"></stop><stop offset="1" stop-color="#041707" stop-opacity=".46"></stop></radialGradient>
-  <radialGradient id="goalAreaWear" cx=".5" cy=".5" r=".5"><stop id="gwStop0" offset="0" stop-color="#5c6b36" stop-opacity=".32"></stop><stop offset=".65" stop-color="#3b5e28" stop-opacity=".14"></stop><stop offset="1" stop-color="#22702c" stop-opacity="0"></stop></radialGradient>
+  <linearGradient id="turfBase" x1="0" y1="0" x2="0" y2="1"><stop id="tbStop0" offset="0" stop-color="#4a3a19"></stop><stop id="tbStop1" offset=".35" stop-color="#6b5423"></stop><stop id="tbStop2" offset="1" stop-color="#3d2f14"></stop></linearGradient>
+  <radialGradient id="turfLight" cx=".5" cy=".54" r=".62"><stop id="tlLight0" offset="0" stop-color="#fde68a" stop-opacity=".12"></stop><stop offset=".6" stop-color="#4ade80" stop-opacity=".04"></stop><stop offset="1" stop-color="#041707" stop-opacity=".46"></stop></radialGradient>
+  <radialGradient id="goalAreaWear" cx=".5" cy=".5" r=".5"><stop id="gwStop0" offset="0" stop-color="#854d0e" stop-opacity=".32"></stop><stop offset=".65" stop-color="#3b5e28" stop-opacity=".14"></stop><stop offset="1" stop-color="#22702c" stop-opacity="0"></stop></radialGradient>
   <filter id="grassGrainFine" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.85 2.4" numOctaves="3" seed="11"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.14   0 0 0 0 0.42   0 0 0 0 0.16   0 0 0 0.22 0"></feColorMatrix></filter>
   <filter id="grassOrganic" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.022 0.055" numOctaves="3" seed="7"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.18   0 0 0 0 0.52   0 0 0 0 0.20   0 0 0 0.16 0"></feColorMatrix></filter>
   <filter id="lineChalk" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="1.8" numOctaves="2" seed="3" result="n"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="n" scale="1.4"></feDisplacementMap></filter>
@@ -525,9 +491,9 @@ button,select{font-family:inherit;cursor:pointer}
   <path d="M-50 0 L1650 0 L1650 86 Q800 22 -50 86 Z" fill="url(#roofMetal)"></path>
   <path d="M-50 84 Q800 20 1650 84" stroke="#335c94" stroke-width="4" fill="none"></path>
   <path d="M-50 66 Q800 4 1650 66" stroke="#1e3a63" stroke-width="2" fill="none" stroke-dasharray="18 10"></path>
-  <g id="stadiumSnowCap" opacity="0" pointer-events="none"><path d="M-50 78 Q800 14 1650 78 L1650 88 Q800 24 -50 88 Z" fill="#f8fafc" opacity=".88"></path><path d="M-40 268 Q800 244 1640 268 L1640 275 Q800 251 -40 275 Z" fill="#f1f5f9" opacity=".65"></path></g>
-  <g id="floodBeams"><polygon points="165,64 740,465 10,465" fill="url(#beamL)"></polygon><polygon points="460,44 920,465 240,465" fill="url(#beamL)" opacity=".6"></polygon><polygon points="1435,64 1590,465 860,465" fill="url(#beamR)"></polygon><polygon points="1140,44 1360,465 680,465" fill="url(#beamR)" opacity=".6"></polygon></g>
-  <g id="floodlights"><circle cx="165" cy="64" r="145" fill="url(#floodFlare)"></circle><rect x="132" y="50" width="66" height="22" rx="4" fill="#cbd5e1"></rect><rect x="137" y="54" width="56" height="14" rx="2" fill="#fff"></rect><circle cx="460" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"></circle><rect x="434" y="33" width="52" height="18" rx="4" fill="#cbd5e1"></rect><rect x="438" y="36" width="44" height="12" rx="2" fill="#fff"></rect><circle cx="1140" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"></circle><rect x="1114" y="33" width="52" height="18" rx="4" fill="#cbd5e1"></rect><rect x="1118" y="36" width="44" height="12" rx="2" fill="#fff"></rect><circle cx="1435" cy="64" r="145" fill="url(#floodFlare)"></circle><rect x="1402" y="50" width="66" height="22" rx="4" fill="#cbd5e1"></rect><rect x="1407" y="54" width="56" height="14" rx="2" fill="#fff"></rect></g>
+  <g id="stadiumSnowCap" opacity=".9" pointer-events="none"><path d="M-50 78 Q800 14 1650 78 L1650 88 Q800 24 -50 88 Z" fill="#f8fafc" opacity=".88"></path><path d="M-40 268 Q800 244 1640 268 L1640 275 Q800 251 -40 275 Z" fill="#f1f5f9" opacity=".65"></path></g>
+  <g id="floodBeams" opacity="1"><polygon points="165,64 740,465 10,465" fill="url(#beamL)"></polygon><polygon points="460,44 920,465 240,465" fill="url(#beamL)" opacity=".6"></polygon><polygon points="1435,64 1590,465 860,465" fill="url(#beamR)"></polygon><polygon points="1140,44 1360,465 680,465" fill="url(#beamR)" opacity=".6"></polygon></g>
+  <g id="floodlights" opacity="1"><circle cx="165" cy="64" r="145" fill="url(#floodFlare)"></circle><rect x="132" y="50" width="66" height="22" rx="4" fill="#cbd5e1"></rect><rect x="137" y="54" width="56" height="14" rx="2" fill="#fff"></rect><circle cx="460" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"></circle><rect x="434" y="33" width="52" height="18" rx="4" fill="#cbd5e1"></rect><rect x="438" y="36" width="44" height="12" rx="2" fill="#fff"></rect><circle cx="1140" cy="44" r="110" fill="url(#floodFlare)" opacity=".8"></circle><rect x="1114" y="33" width="52" height="18" rx="4" fill="#cbd5e1"></rect><rect x="1118" y="36" width="44" height="12" rx="2" fill="#fff"></rect><circle cx="1435" cy="64" r="145" fill="url(#floodFlare)"></circle><rect x="1402" y="50" width="66" height="22" rx="4" fill="#cbd5e1"></rect><rect x="1407" y="54" width="56" height="14" rx="2" fill="#fff"></rect></g>
 </g>
 
 <g id="ads"><rect y="367" width="1600" height="44" fill="#050b17"></rect><rect y="370" width="1600" height="35" fill="url(#ledBoard)"></rect><line x1="0" y1="370" x2="1600" y2="370" stroke="#38bdf8" stroke-width="2" opacity=".75"></line><line x1="0" y1="405" x2="1600" y2="405" stroke="#020617" stroke-width="2.5"></line><text x="800" y="394" fill="#ffd54a" font-size="18" font-weight="900" text-anchor="middle" letter-spacing="20">QUIZ • CUP • 2026 • PENALTY • CHAMPIONSHIP</text></g>
@@ -568,18 +534,18 @@ button,select{font-family:inherit;cursor:pointer}
 </g>
 
 <g id="keeperWrap" transform="translate(800.0 438.0) scale(1)">
- <ellipse id="kShadow" cx="5.1" cy="2" rx="44" ry="7.5" fill="url(#shadow)"></ellipse>
- <g id="gkHip" transform="translate(5.1 -65.2) rotate(1.3)">
-  <g id="gkThighL" transform="translate(-9 2) rotate(19.9)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"></path><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"></path><g id="gkShinL" transform="translate(0 31) rotate(-29.1)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"></path><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"></path><path d="M-9 34 Q-11 42 2 43 L8 43 Q8 35 4 34 Z" fill="#090d16"></path><path d="M-8 40 h14" stroke="#ffd54a" stroke-width="1.8"></path></g></g>
-  <g id="gkThighR" transform="translate(9 2) rotate(-19.9)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"></path><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"></path><g id="gkShinR" transform="translate(0 31) rotate(29.1)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"></path><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"></path><path d="M-4 34 Q-8 35 -8 43 L-2 43 Q11 42 9 34 Z" fill="#090d16"></path><path d="M-6 40 h14" stroke="#ffd54a" stroke-width="1.8"></path></g></g>
+ <ellipse id="kShadow" cx="4.8" cy="2" rx="44" ry="7.5" fill="url(#shadow)"></ellipse>
+ <g id="gkHip" transform="translate(4.8 -65.3) rotate(1.2)">
+  <g id="gkThighL" transform="translate(-9 2) rotate(19.8)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"></path><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"></path><g id="gkShinL" transform="translate(0 31) rotate(-28.8)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"></path><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"></path><path d="M-9 34 Q-11 42 2 43 L8 43 Q8 35 4 34 Z" fill="#090d16"></path><path d="M-8 40 h14" stroke="#ffd54a" stroke-width="1.8"></path></g></g>
+  <g id="gkThighR" transform="translate(9 2) rotate(-19.8)"><path d="M-7 0 L7 0 L6 32 L-6 32 Z" fill="url(#skin)"></path><path d="M-8 0 L8 0 L7 16 L-7 16 Z" fill="url(#shortDark)"></path><g id="gkShinR" transform="translate(0 31) rotate(28.8)"><path d="M-6 0 L6 0 L5 35 L-5 35 Z" fill="#111827"></path><path d="M-6 2 h12" stroke="#f97316" stroke-width="3"></path><path d="M-4 34 Q-8 35 -8 43 L-2 43 Q11 42 9 34 Z" fill="#090d16"></path><path d="M-6 40 h14" stroke="#ffd54a" stroke-width="1.8"></path></g></g>
   <path d="M-17 -6 L17 -6 L18 12 L0 15 L-18 12 Z" fill="url(#shortDark)"></path>
   <g id="gkTorso" transform="rotate(4.0)">
     <path d="M-21 -44 Q-22 -50 -10 -52 L10 -52 Q22 -50 21 -44 L18 -4 Q0 0 -18 -4 Z" fill="url(#kitGK)"></path>
     <path d="M-19 -33 L19 -24 M-18 -21 L18 -12" stroke="#000" stroke-opacity=".14" stroke-width="4.5"></path>
     <path d="M-8 -52 L0 -42 L8 -52" fill="none" stroke="#111827" stroke-width="3"></path>
     <text x="0" y="-17" font-size="17" font-weight="900" fill="#111827" text-anchor="middle" font-family="Arial">1</text>
-    <g id="gkArmL" transform="translate(-19 -44) rotate(38.7)"><path d="M0 0 L-5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"></path><g id="gkForearmL" transform="translate(-5 22) rotate(-64.0)"><path d="M0 0 L-3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"></path><path d="M-10 18 q-3 -10 4 -11 l10 0 q6 1 3 11 l-3 8 h-11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"></path></g></g>
-    <g id="gkArmR" transform="translate(19 -44) rotate(-38.7)"><path d="M0 0 L5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"></path><g id="gkForearmR" transform="translate(5 22) rotate(64.0)"><path d="M0 0 L3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"></path><path d="M10 18 q3 -10 -4 -11 l-10 0 q-6 1 -3 11 l3 8 h11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"></path></g></g>
+    <g id="gkArmL" transform="translate(-19 -44) rotate(31.4)"><path d="M0 0 L-5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"></path><g id="gkForearmL" transform="translate(-5 22) rotate(-64.0)"><path d="M0 0 L-3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"></path><path d="M-10 18 q-3 -10 4 -11 l10 0 q6 1 3 11 l-3 8 h-11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"></path></g></g>
+    <g id="gkArmR" transform="translate(19 -44) rotate(-31.4)"><path d="M0 0 L5 22" stroke="url(#kitGK)" stroke-width="10.5" stroke-linecap="round"></path><g id="gkForearmR" transform="translate(5 22) rotate(64.0)"><path d="M0 0 L3 20" stroke="url(#kitGK)" stroke-width="9" stroke-linecap="round"></path><path d="M10 18 q3 -10 -4 -11 l-10 0 q-6 1 -3 11 l3 8 h11 z" fill="url(#gloveG)" stroke="#059669" stroke-width="1.5"></path></g></g>
     <g id="gkHead" transform="translate(0 -53) rotate(-1.0)"><rect x="-4.5" y="-5" width="9" height="7" fill="#b8774f"></rect><ellipse cx="0" cy="-15" rx="10.5" ry="12.5" fill="url(#skin)"></ellipse><path d="M-11.5 -17 Q-11 -30 0 -29.5 Q11 -30 11.5 -17 Q8 -23 0 -22.5 Q-8 -23 -11.5 -17 Z" fill="#180f09"></path><circle cx="-4" cy="-14" r="1.4" fill="#111"></circle><circle cx="4" cy="-14" r="1.4" fill="#111"></circle><path d="M-3.5 -7.5 Q0 -5.5 3.5 -7.5" stroke="#6b3a22" stroke-width="1.3" fill="none"></path></g>
   </g>
  </g>
@@ -600,33 +566,33 @@ button,select{font-family:inherit;cursor:pointer}
 
 <g id="kickerWrap" transform="translate(665.6 949.2) scale(1.640)">
  <ellipse id="kickerShadow" cx="0" cy="4.0" rx="42.0" ry="9" fill="url(#shadow)" opacity="1.00"></ellipse>
- <g id="kHip" transform="translate(0 -111.7) rotate(-1.5)">
+ <g id="kHip" transform="translate(0 -110.0) rotate(-1.5)">
   <g id="kThighL" transform="translate(-11 2) rotate(-2.0) scale(1 1.000)"><path d="M-9 0 L9 0 L8 47 L-8 47 Z" fill="url(#skin)"></path><path d="M-11 -2 L11 -2 L10 24 L-10 24 Z" fill="url(#shortWhite)"></path><path d="M-10.5 0 L-9.5 23" stroke="#1e4fc2" stroke-width="3"></path><g id="kShinL" transform="translate(0 46) rotate(0.0) scale(1 1.000)"><path d="M-7.5 0 L7.5 0 L6 52 L-6 52 Z" fill="#f8fafc"></path><path d="M-7.2 4 h14.4" stroke="#1e4fc2" stroke-width="4.5"></path><path d="M-7 11 h14" stroke="#ffd54a" stroke-width="1.8"></path><g id="kFootL" transform="translate(0 51)"><path d="M-7 0 L7 0 Q10 11 7 15 L-13 15 Q-16 8 -7 0 Z" fill="#0b0d12"></path><path d="M-13 11 L7 11" stroke="#ef4444" stroke-width="2.5"></path><ellipse id="kSoleL" cx="-2" cy="8" rx="6.5" ry="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0.00"></ellipse></g></g></g>
   <g id="kThighR" transform="translate(11 2) rotate(3.0) scale(1 0.970)"><path d="M-9 0 L9 0 L8 47 L-8 47 Z" fill="url(#skin)"></path><path d="M-11 -2 L11 -2 L10 24 L-10 24 Z" fill="url(#shortWhite)"></path><path d="M10.5 0 L9.5 23" stroke="#1e4fc2" stroke-width="3"></path><g id="kShinR" transform="translate(0 46) rotate(0.0) scale(1 0.980)"><path d="M-7.5 0 L7.5 0 L6 52 L-6 52 Z" fill="#f8fafc"></path><path d="M-7.2 4 h14.4" stroke="#1e4fc2" stroke-width="4.5"></path><path d="M-7 11 h14" stroke="#ffd54a" stroke-width="1.8"></path><g id="kFootR" transform="translate(0 51)"><path d="M-7 0 L7 0 Q16 8 13 15 L-7 15 Q-10 11 -7 0 Z" fill="#0b0d12"></path><path d="M-7 11 L13 11" stroke="#ef4444" stroke-width="2.5"></path><ellipse id="kSoleR" cx="2" cy="8" rx="6.5" ry="9" fill="#1e293b" stroke="#94a3b8" stroke-width="1.2" opacity="0.00"></ellipse></g></g></g>
   <path d="M-22 -8 L22 -8 L23 14 L0 18 L-23 14 Z" fill="url(#shortWhite)"></path><path d="M-21 -7 Q0 -2 21 -7" stroke="#cbd5e1" stroke-width="2" fill="none"></path>
-  <g id="kTorso" transform="rotate(1.2) skewX(-2.8) scale(1 0.975)">
+  <g id="kTorso" transform="rotate(1.2) skewX(-1.6) scale(1 0.987)">
     <path d="M-27 -74 Q-30 -82 -14 -86 L14 -86 Q30 -82 27 -74 L23 -6 Q0 0 -23 -6 Z" fill="url(#kitBlue)"></path>
     <path d="M-24 -64 Q0 -56 24 -64" stroke="#fff" stroke-opacity=".22" stroke-width="2.5" fill="none"></path>
     <path d="M-17 -82 L-16 -7 M17 -82 L16 -7" stroke="#0b1d52" stroke-opacity=".32" stroke-width="2.5"></path>
     <path d="M-10 -86 Q0 -79 10 -86" stroke="#ffffff" stroke-width="4" fill="none"></path>
     <text x="0" y="-58" font-size="11.5" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="Arial" letter-spacing="2.5">ALI</text>
     <text x="0" y="-22" font-size="38" font-weight="900" fill="#ffffff" text-anchor="middle" font-family="Arial" stroke="#0d2363" stroke-width="1">10</text>
-    <g id="kArmL" transform="translate(-25 -74) rotate(9.9) scale(1 0.980)"><path d="M0 0 L-7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"></path><g id="kForearmL" transform="translate(-7 32) rotate(-15.0)"><path d="M0 0 L-2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"></path><ellipse cx="-2" cy="34" rx="4.5" ry="6" fill="#cf8d63"></ellipse></g></g>
-    <g id="kArmR" transform="translate(25 -74) rotate(-9.9) scale(1 0.980)"><path d="M0 0 L7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"></path><g id="kForearmR" transform="translate(7 32) rotate(15.0)"><path d="M0 0 L2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"></path><ellipse cx="2" cy="34" rx="4.5" ry="6" fill="#cf8d63"></ellipse></g></g>
-    <g id="kHead" transform="translate(0 -88.6) rotate(-3.1)"><rect x="-6.5" y="-6" width="13" height="9" fill="#b8774f"></rect><ellipse cx="0" cy="-19" rx="14.5" ry="17" fill="url(#skin)"></ellipse><ellipse cx="-14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"></ellipse><ellipse cx="14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"></ellipse><path d="M-15 -18 Q-17 -39 0 -39 Q17 -39 15 -18 Q14 -9 8 -6 Q0 -11 -8 -6 Q-14 -9 -15 -18 Z" fill="#180f09"></path></g>
+    <g id="kArmL" transform="translate(-25 -74) rotate(12.6) scale(1 0.980)"><path d="M0 0 L-7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"></path><g id="kForearmL" transform="translate(-7 32) rotate(-15.0)"><path d="M0 0 L-2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"></path><ellipse cx="-2" cy="34" rx="4.5" ry="6" fill="#cf8d63"></ellipse></g></g>
+    <g id="kArmR" transform="translate(25 -74) rotate(-12.6) scale(1 0.980)"><path d="M0 0 L7 32" stroke="url(#kitBlue)" stroke-width="14.5" stroke-linecap="round"></path><g id="kForearmR" transform="translate(7 32) rotate(15.0)"><path d="M0 0 L2 32" stroke="url(#skin)" stroke-width="10.5" stroke-linecap="round"></path><ellipse cx="2" cy="34" rx="4.5" ry="6" fill="#cf8d63"></ellipse></g></g>
+    <g id="kHead" transform="translate(0 -87.1) rotate(-0.9)"><rect x="-6.5" y="-6" width="13" height="9" fill="#b8774f"></rect><ellipse cx="0" cy="-19" rx="14.5" ry="17" fill="url(#skin)"></ellipse><ellipse cx="-14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"></ellipse><ellipse cx="14.5" cy="-18" rx="2.8" ry="4.8" fill="#b8774f"></ellipse><path d="M-15 -18 Q-17 -39 0 -39 Q17 -39 15 -18 Q14 -9 8 -6 Q0 -11 -8 -6 Q-14 -9 -15 -18 Z" fill="#180f09"></path></g>
   </g>
  </g>
 </g>
 
 <g id="foregroundGrass" opacity=".55" pointer-events="none"></g>
-<g id="weatherLayer" pointer-events="none"></g>
+<g id="weatherLayer" pointer-events="none"><circle r="3.7" fill="#ffffff" opacity="0.83" cx="1010.9" cy="50.5"></circle><circle r="5.3" fill="#ffffff" opacity="0.85" cx="1116.6" cy="171.9"></circle><circle r="2.9" fill="#ffffff" opacity="0.94" cx="1403.9" cy="144.2"></circle><circle r="4.2" fill="#ffffff" opacity="0.93" cx="622.7" cy="24.4"></circle><circle r="4.5" fill="#ffffff" opacity="0.57" cx="870.2" cy="260.9"></circle><circle r="4.5" fill="#ffffff" opacity="0.75" cx="1078.4" cy="182.1"></circle><circle r="5.5" fill="#ffffff" opacity="0.66" cx="1401.1" cy="471.2"></circle><circle r="5.8" fill="#ffffff" opacity="0.72" cx="739.7" cy="224.4"></circle><circle r="3.1" fill="#ffffff" opacity="0.69" cx="1277.3" cy="526.0"></circle><circle r="3.5" fill="#ffffff" opacity="0.55" cx="1390.0" cy="137.7"></circle><circle r="4.7" fill="#ffffff" opacity="0.83" cx="113.5" cy="-1.0"></circle><circle r="2.3" fill="#ffffff" opacity="0.95" cx="983.0" cy="675.6"></circle><circle r="3.3" fill="#ffffff" opacity="0.64" cx="1435.6" cy="437.0"></circle><circle r="3.5" fill="#ffffff" opacity="0.94" cx="1560.4" cy="198.3"></circle><circle r="2.2" fill="#ffffff" opacity="0.59" cx="944.8" cy="856.6"></circle><circle r="4.6" fill="#ffffff" opacity="0.89" cx="1370.8" cy="301.5"></circle><circle r="4.2" fill="#ffffff" opacity="0.90" cx="1518.4" cy="625.9"></circle><circle r="5.8" fill="#ffffff" opacity="0.64" cx="920.4" cy="516.2"></circle><circle r="5.7" fill="#ffffff" opacity="0.75" cx="1418.5" cy="753.6"></circle><circle r="3.5" fill="#ffffff" opacity="0.89" cx="215.1" cy="860.0"></circle><circle r="5.0" fill="#ffffff" opacity="0.80" cx="956.1" cy="792.4"></circle><circle r="4.4" fill="#ffffff" opacity="0.89" cx="80.7" cy="888.0"></circle><circle r="4.9" fill="#ffffff" opacity="0.74" cx="1507.5" cy="510.9"></circle><circle r="5.7" fill="#ffffff" opacity="0.65" cx="1383.4" cy="422.1"></circle><circle r="5.2" fill="#ffffff" opacity="0.58" cx="1505.2" cy="749.6"></circle><circle r="3.7" fill="#ffffff" opacity="0.74" cx="1143.1" cy="667.6"></circle><circle r="3.6" fill="#ffffff" opacity="0.85" cx="1433.4" cy="337.3"></circle><circle r="5.2" fill="#ffffff" opacity="0.61" cx="388.6" cy="452.7"></circle><circle r="3.5" fill="#ffffff" opacity="0.72" cx="426.3" cy="905.9"></circle><circle r="5.8" fill="#ffffff" opacity="0.91" cx="1546.6" cy="487.8"></circle><circle r="4.4" fill="#ffffff" opacity="0.67" cx="41.6" cy="636.4"></circle><circle r="2.1" fill="#ffffff" opacity="0.70" cx="348.6" cy="257.0"></circle><circle r="4.6" fill="#ffffff" opacity="0.64" cx="799.0" cy="122.3"></circle><circle r="3.7" fill="#ffffff" opacity="0.56" cx="175.9" cy="820.0"></circle><circle r="5.2" fill="#ffffff" opacity="0.65" cx="974.8" cy="756.0"></circle><circle r="2.2" fill="#ffffff" opacity="0.65" cx="267.8" cy="426.3"></circle><circle r="3.5" fill="#ffffff" opacity="0.69" cx="250.5" cy="253.1"></circle><circle r="3.3" fill="#ffffff" opacity="0.84" cx="1024.1" cy="524.8"></circle><circle r="5.6" fill="#ffffff" opacity="0.58" cx="1144.7" cy="712.2"></circle><circle r="2.4" fill="#ffffff" opacity="0.90" cx="564.4" cy="884.8"></circle><circle r="3.4" fill="#ffffff" opacity="0.76" cx="508.5" cy="393.1"></circle><circle r="5.7" fill="#ffffff" opacity="0.77" cx="1173.9" cy="777.6"></circle><circle r="2.4" fill="#ffffff" opacity="0.71" cx="946.8" cy="745.1"></circle><circle r="5.7" fill="#ffffff" opacity="0.83" cx="900.2" cy="403.7"></circle><circle r="2.7" fill="#ffffff" opacity="0.64" cx="1058.8" cy="611.8"></circle><circle r="4.2" fill="#ffffff" opacity="0.82" cx="1595.5" cy="688.9"></circle><circle r="4.6" fill="#ffffff" opacity="0.77" cx="1341.6" cy="382.5"></circle><circle r="5.5" fill="#ffffff" opacity="0.76" cx="614.3" cy="758.4"></circle><circle r="3.0" fill="#ffffff" opacity="0.82" cx="352.8" cy="845.4"></circle><circle r="3.6" fill="#ffffff" opacity="0.81" cx="707.1" cy="368.7"></circle><circle r="5.7" fill="#ffffff" opacity="0.69" cx="1543.1" cy="773.5"></circle><circle r="3.2" fill="#ffffff" opacity="0.75" cx="421.7" cy="34.6"></circle><circle r="2.0" fill="#ffffff" opacity="0.58" cx="119.4" cy="37.8"></circle><circle r="3.4" fill="#ffffff" opacity="0.73" cx="70.0" cy="224.7"></circle><circle r="3.5" fill="#ffffff" opacity="0.79" cx="1126.6" cy="808.1"></circle><circle r="4.0" fill="#ffffff" opacity="0.63" cx="142.3" cy="18.6"></circle><circle r="5.4" fill="#ffffff" opacity="0.83" cx="1136.1" cy="503.1"></circle><circle r="2.6" fill="#ffffff" opacity="0.91" cx="797.6" cy="630.3"></circle><circle r="3.8" fill="#ffffff" opacity="0.91" cx="762.4" cy="845.2"></circle><circle r="5.4" fill="#ffffff" opacity="0.95" cx="472.5" cy="39.6"></circle><circle r="4.7" fill="#ffffff" opacity="0.63" cx="1466.3" cy="200.2"></circle><circle r="5.4" fill="#ffffff" opacity="0.55" cx="-36.3" cy="312.8"></circle><circle r="3.1" fill="#ffffff" opacity="0.93" cx="379.2" cy="420.5"></circle><circle r="4.9" fill="#ffffff" opacity="0.85" cx="1273.1" cy="527.2"></circle><circle r="2.8" fill="#ffffff" opacity="0.69" cx="1420.9" cy="826.7"></circle><circle r="5.6" fill="#ffffff" opacity="0.87" cx="718.7" cy="622.4"></circle><circle r="3.0" fill="#ffffff" opacity="0.66" cx="1521.8" cy="141.0"></circle><circle r="3.5" fill="#ffffff" opacity="0.69" cx="104.0" cy="172.7"></circle><circle r="4.9" fill="#ffffff" opacity="0.60" cx="1472.0" cy="188.6"></circle><circle r="4.3" fill="#ffffff" opacity="0.88" cx="1560.1" cy="27.0"></circle><circle r="5.2" fill="#ffffff" opacity="0.56" cx="680.7" cy="180.9"></circle><circle r="5.1" fill="#ffffff" opacity="0.68" cx="375.0" cy="522.8"></circle><circle r="3.5" fill="#ffffff" opacity="0.72" cx="267.7" cy="611.5"></circle><circle r="5.5" fill="#ffffff" opacity="0.80" cx="372.9" cy="332.4"></circle><circle r="3.9" fill="#ffffff" opacity="0.83" cx="1129.6" cy="172.2"></circle><circle r="2.6" fill="#ffffff" opacity="0.57" cx="168.2" cy="808.1"></circle><circle r="2.3" fill="#ffffff" opacity="0.79" cx="171.3" cy="896.0"></circle><circle r="3.7" fill="#ffffff" opacity="0.66" cx="432.1" cy="522.6"></circle><circle r="5.5" fill="#ffffff" opacity="0.83" cx="1290.2" cy="808.6"></circle><circle r="4.8" fill="#ffffff" opacity="0.78" cx="1024.1" cy="515.8"></circle><circle r="2.1" fill="#ffffff" opacity="0.65" cx="980.8" cy="651.2"></circle><circle r="4.4" fill="#ffffff" opacity="0.93" cx="1589.1" cy="803.7"></circle><circle r="2.9" fill="#ffffff" opacity="0.87" cx="556.3" cy="441.6"></circle><circle r="2.9" fill="#ffffff" opacity="0.58" cx="661.5" cy="254.0"></circle><circle r="4.5" fill="#ffffff" opacity="0.61" cx="254.8" cy="762.8"></circle></g>
 <g id="trail" filter="url(#glow)"></g><g id="trailCore"></g>
 <g id="confetti"></g>
 <rect width="1600" height="900" fill="url(#vign)" pointer-events="none"></rect>
 </svg>
 
 <div class="shot-col me-col" id="meShotCol" style="display: flex;">
-  <div class="sc-head" id="meColName">یسبیس</div>
+  <div class="sc-head" id="meColName">سشیبسیب</div>
   <div class="sc-score" id="meColScore">۰</div>
   <div class="sc-dots" id="meShotDots"><div class="shot-dot current"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div><div class="shot-dot"></div></div>
 </div>
@@ -642,8 +608,8 @@ button,select{font-family:inherit;cursor:pointer}
 </div>
 
 <div id="quiz">
-  <div id="qtext">هرگاه به آخر کلمه‌ای «ون» یا «ین» اضافه شود، آن کلمه چگونه معنا می‌شود؟</div>
-  <div id="opts"><button class="opt">به صورت مفرد مؤنث معنا می‌شود.</button><button class="opt">به صورت فعل ماضی معنا می‌شود.</button><button class="opt">به صورت جمع معنا می‌شود (مانند: مُحْسِن ← مُحْسِنِينَ : نیکوکاران).</button><button class="opt">به صورت صفت تفضیلی معنا می‌شود.</button></div>
+  <div id="qtext">واژه «صَادِقِينَ» به چه معناست؟</div>
+  <div id="opts"><button class="opt">دانایان</button><button class="opt">مهاجران</button><button class="opt">نیکوکاران</button><button class="opt">راستگویان</button></div>
   <div id="explain" style="display: none;"></div>
   <button id="next" onclick="nextStep()" style="display: none;">سوال بعدی ←</button>
 </div>
@@ -667,7 +633,6 @@ function updateViewportAspect(){
   if(!svg) return;
   const isPortraitMobile = window.innerWidth <= 768 && window.innerHeight > window.innerWidth;
   if(isPortraitMobile){
-    // در حالت عمودی کادر نزدیک‌تر و متمرکز بر دروازه، توپ و بازیکن تنظیم می‌شود
     svg.setAttribute("viewBox", "220 40 1160 850");
   } else {
     svg.setAttribute("viewBox", "0 0 1600 900");
@@ -918,9 +883,7 @@ async function tryLockLandscape() {
     if (screen.orientation && typeof screen.orientation.lock === "function") {
       await screen.orientation.lock("landscape");
     }
-  } catch (err) {
-    // در صورت قفل بودن چرخش سیستم‌عامل یا محدودیت مرورگر، نادیده گرفته می‌شود
-  }
+  } catch (err) {}
 }
 
 function submitLogin(e){
@@ -995,7 +958,6 @@ function getRoomStatus(roomKey){
 function startMatchmaking(customCode){
   clearInterval(pollTimer);
   if(syncChannel){ syncChannel.close(); syncChannel = null; }
-  // سوالات با گزینه‌های رندوم آماده می‌شوند تا بین هر دو بازیکن یکسان باشند
   const candidateQuestions = pickRandomQuestions(bank.questions, QUESTIONS_PER_ROUND);
 
   if(SERVER_URL){
@@ -1191,10 +1153,27 @@ function renderTurfStripes(turfMode="striped"){
 
 /* ======= چمن و آب‌وهوا ======= */
 let weatherMode="clear", weatherParticles=[], weatherRaf;
-function toggleEnv(){ const p=$("envPanel"); p.style.display=p.style.display==="block"?"none":"block"; if(p.style.display==="block") $("snd").style.display="none"; }
+function closePopups(){
+  $("envPanel").style.display="none";
+  $("snd").style.display="none";
+}
+function toggleEnv(e){
+  if(e) e.stopPropagation();
+  const p=$("envPanel");
+  const isOpen=p.style.display==="block";
+  closePopups();
+  if(!isOpen) p.style.display="block";
+}
+function onWeatherChange(){
+  if($("selWeather").value==="snow"){
+    $("selTurf").value="snowy";
+  }
+  applyEnvironment();
+}
 function applyEnvironment(){
-  const tod=$("selTime").value; let wth=$("selWeather").value; let turf=$("selTurf").value;
-  if(wth==="snow" && turf!=="snowy"){ turf="snowy"; $("selTurf").value="snowy"; }
+  const tod=$("selTime").value;
+  const wth=$("selWeather").value;
+  const turf=$("selTurf").value;
   const skyThemes={
     night:{ clear:["#02050e","#071329","#0e2447","#173866","#7cc0ff",".24"], rain:["#04070d","#0b1320","#142236","#1d314d","#64748b",".18"], snow:["#091326","#162947","#26436e","#3b5f94","#cbd5e1",".26"] },
     day:  { clear:["#1d6fd6","#3b95f5","#7cc4fa","#cbeaff","#fff7cc",".35"], rain:["#334155","#475569","#64748b","#94a3b8","#cbd5e1",".22"], snow:["#7ca4cc","#a3c4e3","#cde0f2","#eef6fc","#ffffff",".30"] }
@@ -1310,7 +1289,6 @@ function normalizeBank(raw){
   return {schemaVersion:1,title:typeof raw.title==="string"&&raw.title.trim()?raw.title:DEFAULT_BANK.title,language:typeof raw.language==="string"&&raw.language.trim()?raw.language:DEFAULT_BANK.language,questions:list.map(normalizeQuestion)};
 }
 
-/* تصادفی‌سازی جایگاه گزینه صحیح برای هر سؤال */
 function shuffleQuestionOptions(q){
   const pairs = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
   for(let i = pairs.length - 1; i > 0; i--){
@@ -1331,7 +1309,6 @@ function pickRandomQuestions(list,count=QUESTIONS_PER_ROUND){
   return copy.slice(0,Math.min(count,copy.length)).map(shuffleQuestionOptions);
 }
 
-/* اولویت بارگذاری: اگر فایل نسخه منتشرشده دارای بانک اختصاصی بود، آن را بخواند؛ وگرنه از localStorage */
 function loadInitialBank(){
   try{
     const embEl = $("embeddedBankData");
@@ -2212,8 +2189,20 @@ function applySnd(){
   if(AC){ G.master.gain.value=sv.mute?0:sv.master; ["kick","net","goal","boo","crowd"].forEach(k=>G[k].gain.value=sv[k]); }
 }
 function sfxSet(){ ["master","kick","net","goal","boo","crowd"].forEach(k=>sv[k]=+$("v_"+k).value); sv.mute=$("mute").checked; localStorage.setItem(SK,JSON.stringify(sv)); applySnd(); }
-function toggleSnd(){ const p=$("snd"); p.style.display=p.style.display==="block"?"none":"block"; if(p.style.display==="block") $("envPanel").style.display="none"; initAudio(); }
-document.addEventListener("pointerdown",()=>{ if(!document.body.classList.contains("locked")) initAudio(); });
+function toggleSnd(e){
+  if(e) e.stopPropagation();
+  const p=$("snd");
+  const isOpen=p.style.display==="block";
+  closePopups();
+  if(!isOpen) p.style.display="block";
+  initAudio();
+}
+document.addEventListener("pointerdown",e=>{
+  if(!e.target.closest("#envPanel, #snd, #envBtn, #sndBtn")){
+    closePopups();
+  }
+  if(!document.body.classList.contains("locked")) initAudio();
+});
 applySnd();
 
 /* ======= ویرایشگر و انتشار نسخه مستقل بانک سوالات ======= */
@@ -2256,7 +2245,6 @@ function saveEd(){
   if(!document.body.classList.contains("locked")) startMatch();
 }
 
-/* تولید فایل کامل index.html مستقل با بانک سوالات جدید برای انتشار روی گیت‌هاب یا هاست */
 function publishStandaloneHTML(){
   if(!syncDraftToBank()) return;
   const docClone = document.documentElement.cloneNode(true);
@@ -2267,14 +2255,12 @@ function publishStandaloneHTML(){
   const cloneLogin = docClone.querySelector("#loginOverlay");
   if(cloneLogin) cloneLogin.style.display = "flex";
 
-  // حذف دکمه ویرایش سوالات و پنجره ویرایشگر در نسخه دانش‌آموز
   const edBtn = docClone.querySelector('button[onclick="openEd()"]');
   if(edBtn) edBtn.remove();
 
   const cloneEd = docClone.querySelector("#ed");
   if(cloneEd) cloneEd.remove();
 
-  // پاک‌سازی المان‌های رندر‌شده در زمان اجرا برای کم‌حجم ماندن فایل
   ["#crowdUpper", "#crowdLower", "#stripes", "#lines", "#foregroundGrass"].forEach(sel => {
     const el = docClone.querySelector(sel);
     if(el) el.innerHTML = "";
