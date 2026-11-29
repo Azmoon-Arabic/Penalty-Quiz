@@ -151,9 +151,91 @@ button,select{font-family:inherit;cursor:pointer}
 #explain{display:none;margin-top:12px;background:#101c33;border:1px solid #2d436b;border-radius:12px;padding:12px 16px;font-size:.98rem;line-height:1.7;color:#e2e8f0;text-align:right}
 #explain b{color:var(--gold)}
 #next{display:none;margin:16px auto 0;background:var(--gold);color:var(--ink);border:0;border-radius:12px;padding:12px 30px;font-size:1.1rem;font-weight:900}
-#end{text-align:center}
-#end h2{font-size:2rem;color:var(--gold);margin-bottom:10px}
-.duel-compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:640px;margin:14px auto}
+/* استایل زیباسازی صفحه پایان و نتایج */
+#end{
+  text-align:center;
+  background:radial-gradient(circle at top,#ffd54a1c,#0c172ce6 68%);
+  border:1px solid #ffffff26;
+  border-radius:22px;
+  padding:26px 20px;
+  box-shadow:0 24px 60px #00000099,inset 0 1px 0 #ffffff22;
+}
+.end-trophy{
+  font-size:2.6rem;
+  line-height:1.2;
+  margin-bottom:6px;
+  filter:drop-shadow(0 6px 18px #ffd54a55);
+}
+#end h2{
+  font-size:clamp(1.45rem,3vw,2.05rem);
+  font-weight:900;
+  color:var(--gold);
+  margin-bottom:8px;
+}
+.end-sub{
+  font-size:.98rem;
+  color:#cbd5e1;
+  margin-bottom:14px;
+}
+.duel-compare{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+  max-width:680px;
+  margin:16px auto 20px;
+}
+.duel-box{
+  position:relative;
+  background:linear-gradient(160deg,#132340f2,#0a1324fa);
+  border:1.5px solid #2c3f61;
+  border-radius:18px;
+  padding:16px 14px;
+  transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.duel-box.winner{
+  border-color:var(--gold);
+  box-shadow:0 0 26px #ffd54a36,inset 0 1px 0 #ffd54a44;
+  transform:translateY(-3px);
+}
+.winner-badge{
+  display:inline-block;
+  background:var(--gold);
+  color:var(--ink);
+  font-size:.75rem;
+  font-weight:900;
+  border-radius:999px;
+  padding:2px 10px;
+  margin-bottom:6px;
+}
+.duel-score-num{
+  font-size:1.95rem;
+  font-weight:900;
+  color:#fff;
+  margin-top:8px;
+}
+.end-dots{
+  display:flex;
+  justify-content:center;
+  gap:5px;
+  margin-top:10px;
+  flex-wrap:wrap;
+}
+.end-dot{
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:#ffffff18;
+  border:1px solid #ffffff30;
+}
+.end-dot.g{background:#22c55e;border-color:#86efac}
+.end-dot.m{background:#ef4444;border-color:#fca5a5}
+.end-actions{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
 .duel-box{background:#111f38;border:1px solid #2c3f61;border-radius:14px;padding:14px}
 .duel-box.winner{border-color:var(--gold);box-shadow:0 0 22px #ffd54a33}
 
@@ -1424,24 +1506,36 @@ function renderCurrentState(){
   startQuestionTimer();
 }
 
+function renderEndDotsHtml(arr){
+  if(!Array.isArray(arr) || !arr.length) return "";
+  return `<div class="end-dots">${
+    arr.map(v => `<span class="end-dot ${v === true ? "g" : (v === false ? "m" : "")}"></span>`).join("")
+  }</div>`;
+}
+
 function renderEndScreen(){
-   clearQuestionTimer();
+  clearQuestionTimer();
   stopServerShotSync();
   $("timerPill").style.display = "none";
   $("qtext").innerHTML = "";
+
   if(gameMode !== "solo"){
     const p1 = meProfile.fullName || "شما";
     const p2 = oppProfile.fullName || "رقیب";
     let winnerText = "مسابقه مساوی شد!";
     let outcomeLabel = "مساوی";
+    let trophy = "🤝";
     let meWin = false, oppWin = false;
+
     if(myGoals > oppGoals){
-      winnerText = `🏆 برنده مسابقه: ${p1}`;
+      winnerText = `برنده مسابقه: ${p1}`;
       outcomeLabel = "برد";
+      trophy = "🏆";
       meWin = true;
     } else if(oppGoals > myGoals){
-      winnerText = `🏆 برنده مسابقه: ${p2}`;
+      winnerText = `برنده مسابقه: ${p2}`;
       outcomeLabel = "باخت";
+      trophy = "🏆";
       oppWin = true;
     }
 
@@ -1449,29 +1543,49 @@ function renderEndScreen(){
 
     $("opts").innerHTML = `
       <div id="end" style="grid-column:1/-1">
+        <div class="end-trophy">${trophy}</div>
         <h2>${esc(winnerText)}</h2>
+        <div class="end-sub">نتیجه این مسابقه ثبت شد • ${esc(MODE_META[gameMode].title)}</div>
         <div class="duel-compare">
-          <div class="duel-box ${meWin?"winner":""}">
-            <div style="font-weight:900;color:var(--gold)">${esc(p1)} (شما)</div>
-            <div style="font-size:.85rem;color:#cbd5e1">پایه ${esc(meProfile.grade)} • شعبه ${esc(meProfile.section)}</div>
-            <div style="font-size:1.6rem;font-weight:900;margin-top:6px">${fa(myGoals)} گل</div>
+          <div class="duel-box ${meWin ? "winner" : ""}">
+            ${meWin ? `<div class="winner-badge">★ برنده</div>` : ""}
+            <div style="font-weight:900;color:var(--gold);font-size:1.05rem">${esc(p1)} (شما)</div>
+            <div style="font-size:.82rem;color:#cbd5e1;margin-top:2px">پایه ${esc(meProfile.grade)} • شعبه ${esc(meProfile.section)}</div>
+            <div class="duel-score-num">${fa(myGoals)} <span style="font-size:.95rem;color:#cbd5e1">گل</span></div>
+            ${renderEndDotsHtml(myResults)}
           </div>
-          <div class="duel-box ${oppWin?"winner":""}">
-            <div style="font-weight:900;color:var(--gold)">${esc(p2)} (رقیب)</div>
-            <div style="font-size:.85rem;color:#cbd5e1">پایه ${esc(oppProfile.grade)} • شعبه ${esc(oppProfile.section)}</div>
-            <div style="font-size:1.6rem;font-weight:900;margin-top:6px">${fa(oppGoals)} گل</div>
+          <div class="duel-box ${oppWin ? "winner" : ""}">
+            ${oppWin ? `<div class="winner-badge">★ برنده</div>` : ""}
+            <div style="font-weight:900;color:var(--gold);font-size:1.05rem">${esc(p2)} (رقیب)</div>
+            <div style="font-size:.82rem;color:#cbd5e1;margin-top:2px">پایه ${esc(oppProfile.grade)} • شعبه ${esc(oppProfile.section)}</div>
+            <div class="duel-score-num">${fa(oppGoals)} <span style="font-size:.95rem;color:#cbd5e1">گل</span></div>
+            ${renderEndDotsHtml(oppResults)}
           </div>
         </div>
-        <button id="next" style="display:inline-block" onclick="openLoginModal()">مسابقه جدید</button>
+        <div class="end-actions">
+          <button id="next" style="display:inline-block;margin:0" onclick="openLoginModal()">⚽ مسابقه جدید</button>
+        </div>
       </div>`;
   } else {
-    const who = `${esc(meProfile.fullName)} (پایه ${esc(meProfile.grade)} - شعبه ${esc(meProfile.section)})`;
+    const doneShots = myResults.filter(x => x !== null).length;
+    saveMatchResultToSheet(`${myGoals} از ${doneShots}`);
+    const pct = doneShots ? Math.round((myGoals / doneShots) * 100) : 0;
+    const who = `${esc(meProfile.fullName)} • پایه ${esc(meProfile.grade)} • شعبه ${esc(meProfile.section)}`;
+
     $("opts").innerHTML = `
       <div id="end" style="grid-column:1/-1">
+        <div class="end-trophy">🏆</div>
         <h2>پایان بازی!</h2>
-        <p style="font-size:1.05rem;color:#cbd5e1;margin-bottom:6px">${who}</p>
-        <p style="font-size:1.3rem">شما ${fa(myGoals)} گل از ${fa(baseQuestions.length)} پنالتی زدید 🏆</p>
-        <br><button id="next" style="display:inline-block" onclick="startMatch()">بازی دوباره با ۱۰ سؤال جدید</button>
+        <p class="end-sub">${who}</p>
+        <div class="duel-box winner" style="max-width:420px;margin:0 auto 14px">
+          <div class="winner-badge">درصد موفقیت: ${fa(pct)}٪</div>
+          <div class="duel-score-num">${fa(myGoals)} <span style="font-size:1rem;color:#cbd5e1">گل از ${fa(baseQuestions.length)} پنالتی</span></div>
+          ${renderEndDotsHtml(myResults)}
+        </div>
+        <div class="end-actions">
+          <button id="next" style="display:inline-block;margin:0" onclick="startMatch()">🔄 بازی دوباره با ۱۰ سؤال جدید</button>
+          <button class="btn" onclick="openLoginModal()">👤 تغییر بازیکن / حالت</button>
+        </div>
       </div>`;
   }
 }
