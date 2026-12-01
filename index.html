@@ -306,7 +306,7 @@ button,select{font-family:inherit;cursor:pointer}
 
     <div class="mode-tabs">
       <button type="button" class="mode-tab active" data-mode="solo" onclick="selectLoginMode('solo')">👤 تک‌نفره آفلاین</button>
-      <button type="button" class="mode-tab" data-mode="duel" onclick="selectLoginMode('duel')">👥 دو نفره گام‌به‌گام (۳۰ث)</button>
+      <button type="button" class="mode-tab" data-mode="duel" onclick="selectLoginMode('duel')">👥 دو نفره عادی</button>
       <button type="button" class="mode-tab" data-mode="speed" onclick="selectLoginMode('speed')">⚡ دو نفره سرعتی</button>
     </div>
 
@@ -340,8 +340,8 @@ button,select{font-family:inherit;cursor:pointer}
     <div id="matchTypeBox">
       <label style="font-size:.8rem;color:#cbd5e1">نحوه ورود به اتاق انتظار:</label>
       <div class="match-choice">
-        <button type="button" class="choice-btn active" id="btnCodeMatch" onclick="setMatchmakingType('code')">🔑 ورود با کد / کلیک روی منتظر</button>
-        <button type="button" class="choice-btn" id="btnAutoMatch" onclick="setMatchmakingType('auto')">⚡ اتصال خودکار به اولین منتظر</button>
+        <button type="button" class="choice-btn active" id="btnCodeMatch" onclick="setMatchmakingType('code')">🔑 ورود با کد / انتخاب حریف</button>
+        <button type="button" class="choice-btn" id="btnAutoMatch" onclick="setMatchmakingType('auto')">⚡ اتصال خودکار به اولین حریف</button>
       </div>
       <div id="customRoomWrap">
         <label style="font-size:.76rem;color:#9fb0cc">کد اتاق خود را بسازید یا روی یکی از افراد منتظر زیر کلیک کنید تا کدش پر شود:</label>
@@ -353,7 +353,7 @@ button,select{font-family:inherit;cursor:pointer}
         <div id="lobbyBox">
           <div class="lobby-head">
             <span>اتاق انتظار زنده</span>
-            <span id="lobbyCount">تعداد منتظران: ۰</span>
+            <span id="lobbyCount">افراد در حال انتظار: ۰</span>
           </div>
           <div class="lobby-list" id="lobbyList">
             <div class="lobby-empty">در حال بررسی افراد در حال انتظار...</div>
@@ -702,7 +702,7 @@ function updateSubmitLabel(){
     const c = $("inpRoom").value.trim();
     $("startGameBtn").textContent = c ? `ورود با کد ${c} و اتصال` : "ورود به اتاق انتظار";
   } else {
-    $("startGameBtn").textContent = "اتصال خودکار به اولین منتظر";
+    $("startGameBtn").textContent = "اتصال خودکار به اولین حریف";
   }
 }
 
@@ -776,7 +776,7 @@ function markRoomMatchedInLobby(code){
 function renderLobbyList(){
   const selectedCode = $("inpRoom").value.trim();
   const others = waitingEntries.filter(x => x.id !== MY_CLIENT_ID && !x.matched);
-  $("lobbyCount").textContent = `تعداد منتظران: ${fa(others.length)}`;
+  $("lobbyCount").textContent = `افراد در حال انتظار: ${fa(others.length)}`;
 
   if(!others.length){
     $("lobbyList").innerHTML = `<div class="lobby-empty">در حال حاضر فرد دیگری در اتاق انتظار نیست؛ کد شما پس از ورود نمایش داده می‌شود.</div>`;
